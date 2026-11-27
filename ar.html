@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow">
+<title>Try on Google Fitbit Air</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500&display=swap">
+<style>
+/* AR try-on for Google Fitbit Air.
+   How it works: the phone camera feed runs through Google's MediaPipe Hand Landmarker on the device.
+   From the wrist, knuckle and palm landmarks we estimate where the wrist is, which way the forearm points
+   and how wide the wrist looks, then wrap Google's own flat band render around it as a shaded cylinder.
+   Nothing leaves the phone: no frames are uploaded or stored. */
+:root{--ink:#1f1f1f;--ink-2:#444746;--muted:#5e5e5e;--line:#e1e3e4;--primary:#0b57d0;--primary-2:#0842a0;--soft:#f3f4f8;
+  --font:"Google Sans Flex","Google Sans",Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#000;font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+video{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* Top bar */
+.top{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 28px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0))}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.ttl{color:#fff;font-size:15px;font-weight:500;text-align:center;line-height:1.25;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.ttl small{display:block;font-weight:400;opacity:.85;font-size:12px}
+
+/* Coaching hint over the camera */
+.hint{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:4;width:min(320px,calc(100% - 48px));
+  background:rgba(255,255,255,.95);border-radius:24px;padding:16px 18px;display:flex;gap:14px;align-items:center;
+  box-shadow:0 18px 50px rgba(0,0,0,.25);transition:opacity .35s,transform .35s}
+.hint.hide{opacity:0;transform:translate(-50%,-44%);pointer-events:none}
+.hint p{margin:0;font-size:15px;line-height:1.35}
+.hint svg{flex:none;color:var(--primary)}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid #d3e3fd;border-top-color:var(--primary);animation:spin 0.9s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Bottom sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-radius:28px 28px 0 0;
+  padding:18px 20px calc(env(safe-area-inset-bottom,0px) + 18px);display:grid;gap:14px;box-shadow:0 -10px 40px rgba(0,0,0,.18);max-width:560px;margin:0 auto}
+.grab{width:56px;height:20px;border:0;background:none;justify-self:center;margin:-10px 0 -6px;cursor:pointer;position:relative}.grab::before{content:"";position:absolute;left:10px;right:10px;top:8px;height:4px;border-radius:4px;background:#d5d7d9}
+.sheet.min .row1,.sheet.min .fit,.sheet.min .note,.sheet.min .acts{display:none}
+.row1{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.nm{display:grid;line-height:1.2}
+.nm b{font-size:20px;font-weight:500}
+.nm small{font-size:13px;color:var(--muted)}
+.pr{font-size:17px;font-weight:500;white-space:nowrap}
+.sws{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.sw{width:46px;height:46px;border-radius:50%;padding:4px;border:2px solid transparent;background:none;cursor:pointer;flex:none}
+.sw span{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.sw[aria-checked="true"]{border-color:var(--ink)}
+.fit{font-size:13px;color:var(--ink-2);display:flex;gap:6px;align-items:center;margin:0}
+.fit svg{color:#1e8e3e;flex:none}
+.acts{display:flex;gap:10px}
+.btn{flex:1;height:50px;border-radius:999px;font-weight:500;font-size:16px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.fill{background:var(--primary);color:#fff}
+.fill:active{background:var(--primary-2)}
+.out{background:#fff;border-color:#747775;color:var(--primary)}
+.note{font-size:11px;color:var(--muted);margin:0;text-align:center}
+
+/* Start screen */
+.start{position:fixed;inset:0;z-index:10;background:radial-gradient(70% 50% at 50% 34%,#ffe3e6,#fff 70%);display:grid;place-items:center;padding:24px;overflow:auto}
+.start .in{display:grid;gap:14px;justify-items:center;text-align:center;max-width:380px}
+.start img.hero{height:min(34vh,260px);width:auto;filter:drop-shadow(0 28px 36px rgba(30,34,60,.22));margin-bottom:6px}
+.eyebrow{font-size:14px;font-weight:500;color:var(--ink-2)}
+.start h1{margin:0;font-size:clamp(34px,9vw,44px);line-height:1.05;font-weight:500;letter-spacing:-0.02em}
+.lead{margin:0;font-size:17px;line-height:1.45;color:var(--ink-2)}
+.start .btn{width:100%;max-width:320px;flex:none}
+.priv{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:13px;color:var(--muted);max-width:320px;margin:4px 0 0}
+.priv svg{flex:none;color:#1e8e3e;margin-top:1px}
+.desk{display:grid;gap:12px;justify-items:center;margin-top:6px}
+.qr{width:168px;height:168px;background:#fff;border-radius:24px;padding:14px;box-shadow:0 12px 32px rgba(25,30,60,.12);display:grid;place-items:center}
+.qr img,.qr canvas{width:140px!important;height:140px!important}
+.err{color:#b3261e;font-size:14px;margin:0}
+.link{background:none;border:0;color:var(--primary);font-weight:500;cursor:pointer;padding:6px}
+
+/* Capture toast */
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 76px);transform:translateX(-50%);z-index:6;background:#1f1f1f;color:#fff;font-size:14px;border-radius:999px;padding:10px 16px;transition:opacity .3s}
+.flash{position:fixed;inset:0;background:#fff;z-index:7;opacity:0;pointer-events:none;transition:opacity .25s}
+.flash.on{opacity:.8;transition:none}
+@media (min-width:900px){.sheet{bottom:16px;border-radius:28px}}
+@media (min-width:900px) and (pointer:fine){.start .in{max-width:760px;grid-template-columns:1fr 1fr;column-gap:56px;align-items:center;text-align:left;justify-items:start}.start img.hero{grid-row:1/8;grid-column:1;justify-self:center;height:min(52vh,420px)}.start .in>*:not(.hero){grid-column:2}.priv{max-width:none}.desk{justify-items:start}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="Camera view with the Google Fitbit Air band placed on your wrist"></canvas>
+<video id="vid" playsinline muted autoplay></video>
+
+<div class="top">
+  <a class="ib" id="close" href="./index.html#look" aria-label="Close try-on"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></a>
+  <div class="ttl">Google Fitbit Air<small>Try it on</small></div>
+  <button class="ib" id="flip" aria-label="Switch camera"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 5h-3.2L15 3H9L7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-8 13a5 5 0 0 1-4.9-4H5l3-3 3 3H9.1a3 3 0 0 0 5.4 1.3l1.4 1.4A5 5 0 0 1 12 18zm4-5-3-3h1.9a3 3 0 0 0-5.4-1.3L8.1 7.3A5 5 0 0 1 16.9 10H19z"/></svg></button>
+</div>
+
+<div class="hint hide" id="hint" role="status" aria-live="polite">
+  <span id="hintIcon"></span><p id="hintText"></p>
+</div>
+
+<div class="sheet" id="sheet">
+  <button class="grab" id="grab" aria-label="Show fewer details" aria-expanded="true"></button>
+  <div class="row1"><div class="nm"><b id="bName">Berry</b><small id="bEd">Classic</small></div><span class="pr" id="bPrice">$99.99</span></div>
+  <div class="sws" id="sws" role="radiogroup" aria-label="Band colour"></div>
+  <p class="fit"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span id="bFit">Included band fits wrists 130–210 mm.</span></p>
+  <div class="acts">
+    <button class="btn out" id="snap"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.2 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.2L15 2H9z"/></svg>Save photo</button>
+    <a class="btn fill" id="choose" href="./index.html?band=berry#overview">Choose this band</a>
+  </div>
+  <p class="note">Preview only. Colour, size and fit may look different on your wrist.</p>
+</div>
+
+<div class="start" id="start">
+  <div class="in">
+    <img class="hero" src="assets/loop-berry.webp" alt="Google Fitbit Air in Berry">
+    <span class="eyebrow">Google Fitbit Air · Try it on</span>
+    <h1>See it on your wrist.</h1>
+    <p class="lead" id="startLead">Point your camera at your wrist. The band follows your wrist as you move, so you can see the colour and size on you.</p>
+    <button class="btn fill" id="go">Start camera</button>
+    <p class="err" id="err" hidden></p>
+    <p class="priv"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1 3 5v6c0 5.6 3.8 10.7 9 12 5.2-1.3 9-6.4 9-12V5l-9-4z"/></svg><span>The camera stays on your phone. Hand tracking runs on the device; nothing is uploaded or saved unless you save a photo.</span></p>
+    <div class="desk" id="desk" hidden>
+      <span class="eyebrow" style="margin-top:8px">Best on your phone</span>
+      <div class="qr" id="qr" aria-label="QR code that opens this try-on on your phone"></div>
+      <span class="lead" style="font-size:14px">Scan with your phone camera.</span>
+    </div>
+  </div>
+</div>
+
+<div class="flash" id="flash"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script type="module">
+const $=s=>document.querySelector(s);
+const MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3';
+const MODEL='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const params=new URLSearchParams(location.search);
+const SIM=params.has('sim'); // test mode: synthetic hand, no camera (used to check rendering)
+
+// Google's band colours. Images are Google's own flat band renders.
+const BANDS=[
+  {id:'obsidian',name:'Obsidian',ed:'Classic',price:'$99.99',hex:'#202124'},
+  {id:'lavender',name:'Lavender',ed:'Classic',price:'$99.99',hex:'#C9D0F6'},
+  {id:'fog',name:'Fog',ed:'Classic',price:'$99.99',hex:'#E7EFEE'},
+  {id:'berry',name:'Berry',ed:'Classic',price:'$99.99',hex:'#F64657'},
+  {id:'pokemon',name:'Sleepy Blue',ed:'Pokémon Sleep Special Edition',price:'$129.99',hex:'#2a46b8'},
+  {id:'curry',name:'Rye',ed:'Stephen Curry Special Edition',price:'$129.99',hex:'#9a5a33'}
+];
+let cur=BANDS.find(b=>b.id===params.get('band'))||BANDS[3];
+
+// Pre-rotate each strip so its long axis is horizontal (that axis wraps around the wrist).
+const strips={};
+function loadStrip(b){ if(strips[b.id]) return; const im=new Image(); im.decoding='async'; im.src=`assets/strip-${b.id}.webp`;
+  strips[b.id]={ready:false}; im.onload=()=>{ const c=document.createElement('canvas'); c.width=im.naturalHeight; c.height=im.naturalWidth;
+    const x=c.getContext('2d'); x.translate(0,c.height); x.rotate(-Math.PI/2); x.drawImage(im,0,0); strips[b.id]={ready:true,c}; }; }
+BANDS.forEach(loadStrip);
+
+// ---------- UI ----------
+function renderSheet(){
+  $('#bName').textContent=cur.name; $('#bEd').textContent=cur.ed; $('#bPrice').textContent=cur.price;
+  $('#bFit').textContent=cur.id==='pokemon'?'Included band fits wrists 130–190 mm.':'Included band fits wrists 130–210 mm.';
+  $('#choose').href=`./index.html?band=${cur.id}#overview`;
+  $('#sws').querySelectorAll('.sw').forEach(s=>s.setAttribute('aria-checked',s.dataset.id===cur.id));
+}
+BANDS.forEach(b=>{ const s=document.createElement('button'); s.className='sw'; s.dataset.id=b.id; s.setAttribute('role','radio');
+  s.setAttribute('aria-label',b.name+(b.ed!=='Classic'?', '+b.ed:'')); s.title=b.name; s.innerHTML=`<span style="background:${b.hex}"></span>`;
+  s.addEventListener('click',()=>{ cur=b; renderSheet(); if(navigator.vibrate) navigator.vibrate(8); }); $('#sws').appendChild(s); });
+$('#grab').addEventListener('click',()=>{ const m=$('#sheet').classList.toggle('min'); $('#grab').setAttribute('aria-expanded',!m); $('#grab').setAttribute('aria-label',m?'Show details':'Show fewer details'); });
+renderSheet();
+if(SIM) setTimeout(()=>$('#go').click(),50);
+
+const hint=(text,icon)=>{ $('#hintText').textContent=text; $('#hintIcon').innerHTML=icon==='spin'?'<span class="spin"></span>':
+  '<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 7a2 2 0 0 0-4 0v4h-.5V3a2 2 0 0 0-4 0v8H12V2a2 2 0 0 0-4 0v9h-.5V5a2 2 0 0 0-4 0v10.5A8.5 8.5 0 0 0 12 24h.3a8.7 8.7 0 0 0 8.7-8.7z"/></svg>';
+  $('#hint').classList.remove('hide'); };
+const hideHint=()=>$('#hint').classList.add('hide');
+function toast(t){ const el=$('#toast'); el.textContent=t; el.hidden=false; el.style.opacity=1; clearTimeout(toast.t); toast.t=setTimeout(()=>{el.style.opacity=0; setTimeout(()=>el.hidden=true,300);},2200); }
+
+const mobile=matchMedia('(pointer:coarse)').matches;
+if(!mobile && !SIM){ $('#desk').hidden=false; $('#go').textContent="Use this computer's camera"; $('#go').className='btn out';
+  const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+  s.onload=()=>{ try{ new QRCode($('#qr'),{text:location.href.split('#')[0],width:140,height:140,colorDark:'#1f1f1f',colorLight:'#ffffff'}); }catch(e){} }; document.head.appendChild(s); }
+
+// ---------- Camera + tracking ----------
+const cv=$('#cv'), ctx=cv.getContext('2d'), video=$('#vid');
+let W=0,H=0,DPR=1, facing='environment', stream=null, landmarker=null, running=false;
+function resize(){ DPR=Math.min(2,devicePixelRatio||1); const w=innerWidth,h=innerHeight; if(w!==W||h!==H){ W=w;H=h; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); } }
+
+async function initTracker(){
+  const {FilesetResolver,HandLandmarker}=await import(`${MP}/vision_bundle.mjs`);
+  const files=await FilesetResolver.forVisionTasks(`${MP}/wasm`);
+  const make=d=>HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:'VIDEO',numHands:1,
+    minHandDetectionConfidence:0.5,minHandPresenceConfidence:0.5,minTrackingConfidence:0.5});
+  try{ landmarker=await make('GPU'); }catch(e){ landmarker=await make('CPU'); }
+}
+async function startCamera(){
+  if(stream) stream.getTracks().forEach(t=>t.stop());
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}}});
+  video.srcObject=stream; await video.play();
+}
+
+$('#go').addEventListener('click',async()=>{
+  $('#err').hidden=true; $('#go').disabled=true; $('#go').textContent='Starting…';
+  if(SIM){ $('#start').hidden=true; running=true; hint('Hold your wrist in view, back of your hand towards the camera.'); requestAnimationFrame(loop); return; }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ return fail('This browser can’t open the camera. Try Chrome on Android or Safari on iPhone.'); }
+  const camP=startCamera(); const trkP=initTracker();
+  try{ await camP; }catch(e){ return fail(e&&e.name==='NotAllowedError'?'Camera access is off. Allow the camera for this site in your browser settings, then try again.':'Couldn’t open the camera. Close other apps using it and try again.'); }
+  $('#start').hidden=true; running=true; hint('Loading hand tracking…','spin'); requestAnimationFrame(loop);
+  try{ await trkP; hint('Hold your wrist in view, back of your hand towards the camera.'); }
+  catch(e){ hint('Couldn’t load hand tracking. Check your connection and reload.'); }
+});
+function fail(msg){ $('#err').textContent=msg; $('#err').hidden=false; $('#go').disabled=false; $('#go').textContent='Try again'; }
+
+$('#flip').addEventListener('click',async()=>{ if(SIM) return; facing=facing==='environment'?'user':'environment'; try{ await startCamera(); }catch(e){ facing=facing==='environment'?'user':'environment'; toast('Couldn’t switch camera'); } });
+
+// ---------- Pose from landmarks ----------
+// 0 wrist, 5 index knuckle, 9 middle knuckle, 17 little-finger knuckle.
+function poseFrom(P){
+  const w=P[0],m=P[9],i=P[5],k=P[17];
+  let dx=w.x-m.x, dy=w.y-m.y; const hl=Math.hypot(dx,dy)||1; dx/=hl; dy/=hl;           // forearm direction
+  let px=-dy, py=dx; const vx=k.x-i.x, vy=k.y-i.y; if(px*vx+py*vy<0){px=-px;py=-py;}    // across the wrist, index -> little finger
+  const along=vx*dx+vy*dy; const across=Math.hypot(vx-along*dx,vy-along*dy);           // palm width seen by the camera
+  const L=Math.max(across*0.86, hl*0.5);                                               // visible wrist width
+  return {cx:w.x+dx*hl*0.26, cy:w.y+dy*hl*0.26, ang:Math.atan2(py,px), L, hl};
+}
+let S=null, seen=0, alpha=0;
+function smooth(t){
+  if(!S){ S={...t}; return; }
+  const jump=Math.hypot(t.cx-S.cx,t.cy-S.cy)/Math.max(1,S.L);
+  const a=reduce?1:Math.min(1,0.35+jump*0.9);                // follow fast moves quickly, damp jitter when still
+  S.cx+=(t.cx-S.cx)*a; S.cy+=(t.cy-S.cy)*a; S.L+=(t.L-S.L)*Math.min(1,a*0.8); S.hl=t.hl;
+  let d=t.ang-S.ang; while(d>Math.PI)d-=2*Math.PI; while(d<-Math.PI)d+=2*Math.PI; S.ang+=d*a;
+}
+
+// ---------- Drawing ----------
+const band=document.createElement('canvas'), bx=band.getContext('2d');
+function drawBand(p,op){
+  const st=strips[cur.id]; if(!st||!st.ready) return;
+  const R=p.L/2, T=p.L*0.4, pad=Math.ceil(T*0.4);
+  const bw=Math.ceil(2*R+pad*2), bh=Math.ceil(T+pad*2);
+  if(band.width!==bw||band.height!==bh){ band.width=bw; band.height=bh; } else bx.clearRect(0,0,bw,bh);
+  const img=st.c, sw=img.width, sh=img.height, N=56, PHI=1.38;      // wrap the strip over ~158° of the wrist
+  bx.save(); bx.translate(bw/2,bh/2);
+  for(let k=0;k<N;k++){
+    const a0=-PHI+2*PHI*k/N, a1=-PHI+2*PHI*(k+1)/N, x0=R*Math.sin(a0), x1=R*Math.sin(a1);
+    const u0=sw*k/N, du=sw/N;
+    bx.drawImage(img,u0,0,du,sh,x0,-T/2,Math.max(0.5,x1-x0)+0.6,T);
+  }
+  // cylinder shading, only on the band's own pixels
+  bx.globalCompositeOperation='source-atop';
+  const g=bx.createLinearGradient(-R,0,R,0);
+  g.addColorStop(0,'rgba(0,0,0,.62)'); g.addColorStop(.16,'rgba(0,0,0,.28)'); g.addColorStop(.38,'rgba(0,0,0,.04)');
+  g.addColorStop(.5,'rgba(255,255,255,.07)'); g.addColorStop(.62,'rgba(0,0,0,.04)'); g.addColorStop(.84,'rgba(0,0,0,.28)'); g.addColorStop(1,'rgba(0,0,0,.62)');
+  bx.fillStyle=g; bx.fillRect(-R-2,-T,2*R+4,2*T);
+  const e=bx.createLinearGradient(0,-T/2,0,T/2);                       // soft top and bottom edges of the strap
+  e.addColorStop(0,'rgba(0,0,0,.22)'); e.addColorStop(.12,'rgba(0,0,0,0)'); e.addColorStop(.88,'rgba(0,0,0,0)'); e.addColorStop(1,'rgba(0,0,0,.25)');
+  bx.fillStyle=e; bx.fillRect(-R-2,-T,2*R+4,2*T);
+  bx.restore(); bx.globalCompositeOperation='source-over';
+
+  ctx.save(); ctx.globalAlpha=op; ctx.translate(p.cx*DPR,p.cy*DPR); ctx.rotate(p.ang); ctx.scale(DPR,DPR);
+  ctx.shadowColor='rgba(0,0,0,.38)'; ctx.shadowBlur=T*0.35*DPR; ctx.shadowOffsetY=T*0.08*DPR;  // contact shadow on the skin
+  ctx.drawImage(band,-bw/2,-bh/2);
+  ctx.restore();
+}
+
+let lastVT=-1, lastLm=null;
+function loop(now){
+  if(!running) return; requestAnimationFrame(loop); resize();
+  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle='#000'; ctx.fillRect(0,0,cv.width,cv.height);
+  let vw,vh,mirror=false,pts=null;
+  if(SIM){ vw=720; vh=1280; }
+  else { vw=video.videoWidth; vh=video.videoHeight; if(!vw) return; mirror=facing==='user'; }
+  const s=Math.max(W/vw,H/vh), dw=vw*s, dh=vh*s, ox=(W-dw)/2, oy=(H-dh)/2;
+  if(SIM){ drawSimScene(now,ox,oy,dw,dh); pts=simLandmarks(now); }
+  else{
+    ctx.save(); ctx.scale(DPR,DPR); if(mirror){ ctx.translate(W,0); ctx.scale(-1,1); } ctx.drawImage(video,ox,oy,dw,dh); ctx.restore();
+    if(landmarker && video.currentTime!==lastVT){ lastVT=video.currentTime;
+      try{ const r=landmarker.detectForVideo(video,now); lastLm=(r.landmarks&&r.landmarks[0])||null; }catch(e){ lastLm=null; } }
+    pts=lastLm;
+  }
+  if(pts){
+    const P=pts.map(q=>({x:mirror?W-(ox+q.x*dw):ox+q.x*dw, y:oy+q.y*dh}));
+    smooth(poseFrom(P)); seen=now;
+  }
+  const visible=pts&&(now-seen)<300;
+  alpha+=((visible?1:0)-alpha)*(reduce?1:0.2);
+  if(visible) hideHint(); else if(landmarker||SIM) { if($('#hint').classList.contains('hide') && now-seen>900) hint('Hold your wrist in view, back of your hand towards the camera.'); }
+  if(S && alpha>0.02) drawBand(S,alpha);
+}
+
+// ---------- Save photo ----------
+$('#snap').addEventListener('click',()=>{
+  $('#flash').classList.add('on'); requestAnimationFrame(()=>setTimeout(()=>$('#flash').classList.remove('on'),60));
+  cv.toBlob(async b=>{ if(!b) return; const file=new File([b],`fitbit-air-${cur.id}.jpg`,{type:'image/jpeg'});
+    try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'Google Fitbit Air'}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=file.name; document.body.appendChild(a); a.click(); a.remove(); toast('Photo saved'); },'image/jpeg',0.92);
+});
+
+// ---------- Test scene (only with ?sim) ----------
+function simLandmarks(t){
+  const k=t/1000, cx=0.5+0.06*Math.sin(k*0.9), cy=0.34+0.03*Math.cos(k*0.7), a=-Math.PI/2+0.35*Math.sin(k*0.6), sc=0.30+0.03*Math.sin(k*0.5);
+  const loc=(u,v)=>({x:cx+(u*Math.cos(a)-v*Math.sin(a))*sc*(1280/720), y:cy+(u*Math.sin(a)+v*Math.cos(a))*sc});
+  // hand pointing "up" (a=-90°): u along fingers, v across palm
+  const L=[]; L[0]=loc(-0.55,0); L[5]=loc(0.15,-0.20); L[9]=loc(0.18,-0.02); L[17]=loc(0.08,0.24);
+  for(let i=0;i<21;i++) if(!L[i]) L[i]=L[9];
+  return L;
+}
+function drawSimScene(t,ox,oy,dw,dh){
+  ctx.save(); ctx.scale(DPR,DPR);
+  const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#cfd6dc'); g.addColorStop(1,'#9aa5ae'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  const P=simLandmarks(t).map(q=>({x:ox+q.x*dw,y:oy+q.y*dh})); const p=poseFrom(P);
+  const th=Math.atan2(P[0].y-P[9].y,P[0].x-P[9].x);                                                  // towards the forearm
+  ctx.translate(P[0].x,P[0].y); ctx.rotate(th); ctx.fillStyle='#d7a184';
+  const w=p.L; ctx.beginPath(); ctx.roundRect(-p.hl*0.15,-w*0.5,p.hl*3,w,w*0.3); ctx.fill();          // forearm
+  ctx.beginPath(); ctx.ellipse(-p.hl*0.6,0,p.hl*0.75,w*0.62,0,0,Math.PI*2); ctx.fill();               // palm
+  ctx.restore();
+}
+</script>
+</body>
+</html>

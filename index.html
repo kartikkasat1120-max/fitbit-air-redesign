@@ -1,0 +1,1321 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="robots" content="noindex,nofollow">
+<title>Fitbit Air Redesign</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500&display=swap">
+<style>
+/* Layout: open light canvas, product as the centrepiece of every chapter, ~70% visual / 30% words, almost no boxes. Google Store tokens. Light-only by brief. */
+:root{
+  color-scheme: light;
+  --bg:#ffffff; --ink:#1f1f1f; --ink-2:#444746; --muted:#5e5e5e; --line:#e1e3e4;
+  --soft:#f3f4f8; --soft-2:#f8f9fb; --primary:#0b57d0; --primary-2:#0842a0; --pc:#d3e3fd; --opc:#0842a0;
+  --gem-1:#4285f4; --gem-2:#9b72cb; --gem-3:#d96570;
+  --glow:#c9d0f6;
+  --font:"Google Sans Flex","Google Sans","Roboto Flex",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --wrap:1680px;--sp:clamp(112px,14vh,200px);--sp-h:clamp(56px,7vh,104px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(clamp(24px,5vw,96px), env(safe-area-inset-left, 0px));padding-right:max(clamp(24px,5vw,96px), env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance;letter-spacing:-0.01em}
+p{margin:0}
+.eyebrow{font-size:15px;font-weight:500;color:var(--ink-2)}
+.h-display{font-size:clamp(48px,6.4vw,88px);line-height:1.02;letter-spacing:-0.03em}
+.h-section{font-size:clamp(36px,4.4vw,60px);line-height:1.06;letter-spacing:-0.025em}
+.h-sub{font-size:clamp(22px,2vw,28px);line-height:1.25;letter-spacing:-0.01em}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.45;color:var(--ink-2)}
+.small{font-size:14px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted)}
+section,[id]{scroll-margin-top:72px}
+/* Anchors land on the content, not on the section's top padding; Overview lands at the very top. */
+#overview{scroll-margin-top:240px}
+.proof,.night,.look,.plans,.fit,.moments,.faq{scroll-margin-top:calc(100px - var(--sp))}
+#health,#coach{scroll-margin-top:60px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;border:1px solid transparent;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .2s}
+.btn-sm{height:40px;padding:0 18px;font-size:14px}
+.btn-fill{background:var(--primary);color:#fff}
+.btn-fill:hover{background:var(--primary-2);text-decoration:none}
+.btn-out{background:transparent;border-color:#747775;color:var(--primary)}
+.btn-out:hover{background:#f2f6fc;text-decoration:none}
+.link{background:none;border:0;padding:0;color:var(--primary);font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 18px;border-radius:999px;border:1px solid #c4c7c5;background:transparent;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.pill:hover{background:var(--soft-2)}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.prem{background:linear-gradient(90deg,var(--gem-1),var(--gem-2),var(--gem-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.swatches{display:flex;gap:6px}
+.sw{width:36px;height:36px;border-radius:50%;border:2px solid transparent;background:none;padding:4px;cursor:pointer}
+.sw span{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sw[aria-checked="true"]{border-color:var(--ink)}
+
+/* Store chrome */
+.bf-banner{background:#1f1f1f;color:#fff;font-size:14px;text-align:center;padding:10px 16px}
+.bf-banner a{color:#fff;text-decoration:underline;font-weight:500;margin-left:10px}
+.store{border-bottom:1px solid var(--line)}
+.store .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px;max-width:none}
+.brand{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--ink-2);white-space:nowrap}
+.store nav{display:flex;gap:22px;font-size:14px;overflow:hidden}
+.store nav a{color:var(--ink);white-space:nowrap}
+.tools{display:flex;gap:18px;color:var(--ink-2)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:#fff}
+.subnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid var(--line)}
+.subnav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px;max-width:none}
+.subnav .name{font-size:20px;font-weight:500;white-space:nowrap}
+.tabs{display:flex;gap:2px;align-items:center}
+.tab{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 14px;border:0;background:none;border-radius:999px;color:var(--ink-2);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.tab:hover{background:var(--soft);text-decoration:none}
+.tab.on{color:var(--ink);background:var(--soft)}
+.sn-left{display:flex;align-items:center;gap:24px;min-width:0;flex:1}
+.sn-b{display:none}
+.subnav.b .sn-a{display:none}
+.subnav.b .sn-b{display:flex}
+.sn-a,.sn-b{animation:snfade .2s ease}
+@keyframes snfade{from{opacity:0}to{opacity:1}}
+#anchors{gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.sn-pages{align-items:center;gap:18px;font-size:14px;font-weight:500}
+.sn-pages a{color:var(--ink-2)}
+.sn-pages .dv{width:1px;height:28px;background:var(--line);margin-left:4px}
+.store-mob{display:none;gap:14px;font-size:14px;font-weight:500}
+.store-mob a{color:var(--ink-2)}
+@media (max-width:1320px){.subnav .price-stack small{display:none}}
+.ov{position:relative}
+.ov-sec{color:var(--muted);font-weight:400}
+.ov-sec:not(:empty)::before{content:"·";margin:0 6px}
+.ov-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:220px;background:#fff;border-radius:20px;box-shadow:0 16px 48px rgba(20,24,40,.16);padding:8px;display:grid;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .2s,transform .2s,visibility 0s .2s;z-index:60}
+.ov:hover .ov-menu,.ov.open .ov-menu{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s,visibility 0s}
+.ov-menu a{color:var(--ink);font-size:14px;padding:10px 14px;border-radius:12px}
+.ov-menu a:hover{background:var(--soft-2);text-decoration:none}
+.ov-menu a.on{color:var(--primary);font-weight:500}
+.subnav .buy{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.price-stack{text-align:right;line-height:1.25}
+.price-stack b{font-weight:500;font-size:15px}
+.price-stack small{display:block;font-size:12px;color:var(--muted)}
+.offer-line{background:var(--soft);font-size:14px}
+.offer-line .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;flex-wrap:wrap;padding-block:8px;text-align:center}
+.offer-line.bf{background:#1f1f1f;color:#fff}
+.offer-line.bf a,.offer-line.bf .link{color:#a8c7fa}
+.offer-more{position:relative}
+.offer-pop{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(560px,92vw);background:#fff;color:var(--ink);border-radius:24px;box-shadow:0 16px 48px rgba(20,24,40,.16);padding:8px;z-index:60;text-align:left}
+.offer-pop div{display:grid;gap:2px;padding:14px 16px;border-radius:16px}
+.offer-pop div:hover{background:var(--soft-2)}
+.offer-pop b{font-weight:500}
+
+
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* SPECIAL EDITION BANNERS: partner promotion, compact two-up. Photo on top, the edition's strap standing across the seam. */
+.promo{padding-block:0 var(--sp)}
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,40px)}
+.pb{position:relative;border-radius:36px;overflow:hidden;background:var(--pb-bg);display:grid;grid-template-rows:auto 1fr}
+.pb-photo{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
+.pb-body{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(28px,3vw,52px) clamp(24px,3vw,56px) clamp(32px,3vw,52px);padding-right:clamp(150px,13vw,210px)}
+.pb-body .eyebrow{color:var(--pb-ink)}
+.pb-body h3{font-size:clamp(24px,2vw,32px);font-weight:500;line-height:1.15;letter-spacing:-0.01em}
+.pb-body p{color:var(--ink-2);font-size:16px;max-width:440px}
+.pb-buy{display:flex;align-items:center;gap:18px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.pb-buy b{font-size:20px;font-weight:500}
+.pb-strap{position:absolute;right:clamp(28px,3vw,56px);bottom:28px;height:clamp(300px,26vw,400px);width:auto;max-width:none;z-index:2;filter:drop-shadow(0 22px 26px rgba(20,24,40,.28));transform:rotate(6deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pb:hover .pb-strap{transform:rotate(2deg) translateY(-6px)}
+.pb.pk{--pb-bg:#eef1fd;--pb-ink:#2a46b8}
+.pb.sc{--pb-bg:#f6efe9;--pb-ink:#9a5a33}
+.pb.sc .pb-photo{object-position:50% 22%}
+@media (max-width:900px){.promo-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.pb-body{padding-right:24px;padding-bottom:28px}.pb-strap{height:180px;right:16px;bottom:auto;top:calc(50vw - 150px)}}
+
+
+/* EDITION SCENES: the first fold changes its whole environment with the edition.
+   Classic = open white. Pokémon Sleep = night sky with Google's own sleeping Pokémon. Stephen Curry = warm orange with his photo.
+   Each layer fades in place; its pieces rise a few pixels into position at their own pace (soft, in-place parallax). */
+.hero{transition:color .6s}
+.hero-grid{position:relative;z-index:1}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none;z-index:0;overflow:hidden}
+.hero.t-pk .sc-pk,.hero.t-cu .sc-cu{opacity:1}
+.sc-pk{background:radial-gradient(60% 70% at 72% 55%,rgba(64,86,190,.45),rgba(64,86,190,0) 70%),linear-gradient(180deg,#0a0224 0%,#141a4d 48%,#23367a 100%)}
+.sc-cu{background:radial-gradient(55% 70% at 70% 50%,#ffe9d6,rgba(255,233,214,0) 70%),linear-gradient(150deg,#fff6ef 0%,#fde3cf 55%,#f7caa9 100%)}
+.sp{position:absolute;left:var(--x);top:var(--y);width:var(--w);opacity:0;transform:translateY(28px) scale(.92);transition:opacity .9s ease var(--d,0s),transform 1.3s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.sp img{width:100%;display:block;animation:bob var(--b,7s) ease-in-out infinite;animation-delay:calc(var(--d,0s) * -3)}
+.hero.t-pk .sc-pk .sp,.hero.t-cu .sc-cu .sp{opacity:1;transform:none}
+.sp.tw img{animation:twinkle var(--b,4s) ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+.cu-photo{position:absolute;right:-11vw;top:6%;height:88%;aspect-ratio:1;border-radius:48px;overflow:hidden;box-shadow:0 40px 90px rgba(120,60,20,.25);opacity:0;transform:translateX(40px) scale(.97);transition:opacity 1s ease .1s,transform 1.4s cubic-bezier(.2,.7,.2,1) .1s}
+.cu-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero.t-cu .cu-photo{opacity:1;transform:none}
+/* Band moves aside for Curry's photo; the Sleep card belongs to the Pokémon Sleep and Classic stories */
+.hero-band img{transition:opacity .35s,translate 1.1s cubic-bezier(.2,.7,.2,1),scale 1.1s cubic-bezier(.2,.7,.2,1)}
+.hero.t-cu .hero-band img{translate:-26% 0;scale:.84}
+.app-card{transition:opacity .5s,background .6s,color .6s}
+.hero.t-cu .app-card{animation:none;opacity:0;pointer-events:none}
+/* Dark theme for the Pokémon night */
+.hero.t-pk{--ink:#fff;--ink-2:rgba(255,255,255,.84);--muted:rgba(255,255,255,.66);--primary:#a8c7fa;--primary-2:#d3e3fd;--line:rgba(255,255,255,.18);color:#fff}
+.hero.t-pk .pill{border-color:rgba(255,255,255,.34)}
+.hero.t-pk .pill:hover{background:rgba(255,255,255,.08)}
+.hero.t-pk .pill[aria-pressed="true"]{background:#fff;border-color:#fff;color:#14194a}
+.hero.t-pk .btn-fill{background:#a8c7fa;color:#062e6f}.hero.t-pk .btn-fill:hover{background:#d3e3fd}
+.hero.t-pk .btn-out{border-color:rgba(255,255,255,.5);color:#d3e3fd}.hero.t-pk .btn-out:hover{background:rgba(255,255,255,.08)}
+.hero.t-pk .fitline svg{color:#7bd88f}
+.hero.t-pk .sw span{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.hero.t-pk .app-card{background:rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 70px rgba(0,0,0,.35)}
+.hero.t-pk .ac-sync{border-top-color:rgba(255,255,255,.16)}
+.hero.t-cu .rail-top .eyebrow{color:#9a4a1c}
+.hero.t-pk .rail-top .eyebrow{color:#ffd54f}
+@media (max-width:640px){.cu-photo{right:-10vw;top:auto;bottom:4%;height:46%}.sp{--w:12vw!important}}
+
+/* 1 HERO: copy rail (left) + free-standing band (right). The band is cut by the fold and fades into the page.
+   Why this works: the rail lets a visitor understand, then choose; the band shows "nothing on your wrist" and the
+   Google Health card beside it shows "everything in the app", so the headline's two halves read at a glance. */
+.hero{position:relative;overflow:hidden;padding-top:clamp(16px,3vh,40px)}
+.hero-grid{display:grid;grid-template-columns:10fr 14fr;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(56px,7vw,140px);row-gap:0;min-height:calc(100vh - 172px - clamp(16px,3vh,40px))}
+.rail-top{position:relative;z-index:4;grid-column:1;grid-row:2;display:grid;gap:14px}
+.rail-bottom{position:relative;z-index:4;grid-column:1;grid-row:3;display:grid;gap:clamp(18px,2.8vh,30px);justify-items:start;margin-top:clamp(24px,3.6vh,44px);padding-bottom:clamp(16px,3vh,40px)}
+.h-stage{grid-column:2;grid-row:1/5;position:relative;min-height:480px;container-type:inline-size}
+.hero .h-display{font-size:clamp(52px,min(6.1vw,9.8vh),96px);line-height:1;white-space:nowrap}
+.hero .lead{max-width:min(480px,100%);font-size:clamp(19px,1.75vw,26px);line-height:1.4}
+.hero .rail-top .eyebrow{font-size:clamp(16px,1.25vw,20px)}
+.config{display:grid;gap:12px}
+.eds{display:flex;gap:6px;flex-wrap:wrap}
+.eds .pill{height:clamp(40px,3.2vw,48px);padding:0 clamp(16px,1.4vw,22px);font-size:clamp(15px,1.15vw,17px)}
+.hero .sw{width:clamp(38px,3vw,46px);height:clamp(38px,3vw,46px)}
+.hero .acts .btn{height:clamp(48px,3.9vw,58px);padding:0 clamp(24px,2vw,32px);font-size:clamp(16px,1.25vw,18px)}
+.swrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cname{font-size:clamp(15px,1.15vw,17px);color:var(--muted)}
+.cname b{color:var(--ink);font-weight:500}
+.bundle-note{font-size:13px;color:var(--ink-2);margin:0}
+.bundle-note:empty{display:none}
+.buyline{display:grid;gap:14px;justify-items:start}
+.acts{display:flex;gap:10px}
+.hp{display:grid;line-height:1.2}
+.hp b{font-size:clamp(26px,2.2vw,34px);font-weight:500}
+.hp small{font-size:clamp(13px,1vw,15px);color:var(--muted)}
+.fitline{display:flex;align-items:center;gap:8px;font-size:clamp(14px,1.1vw,16px);color:var(--muted);flex-wrap:wrap}
+.fitline svg{color:#1e8e3e}
+.fitline .quiet{font-weight:500;margin-left:6px}
+.h-glow{position:absolute;left:50%;top:44%;width:100%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 70%,transparent),transparent 72%);transition:background .7s;pointer-events:none}
+.hero-band{--bh:min(143%,143cqw);position:absolute;left:-50%;right:-50%;top:auto;height:var(--bh);bottom:calc(var(--bh) * -0.3);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 45%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.18) 63%,transparent 70%);mask-image:linear-gradient(180deg,#000 0,#000 45%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.18) 63%,transparent 70%);display:flex;justify-content:center;align-items:flex-start;will-change:transform;pointer-events:none}
+.hero-band img{height:100%;width:auto;max-width:none;display:block;filter:drop-shadow(0 40px 50px rgba(30,34,60,.18));transition:opacity .35s;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
+.h-fade{position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 85%);z-index:2;pointer-events:none}
+.app-card{position:absolute;right:-1%;top:9%;z-index:3;width:clamp(236px,21vw,320px);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:clamp(24px,2vw,30px);padding:clamp(18px,1.6vw,26px) clamp(20px,1.8vw,28px);display:grid;gap:clamp(4px,.4vw,6px);box-shadow:0 22px 56px rgba(30,34,60,.16);animation:fadein .6s .35s both,hover 6s 1s ease-in-out infinite}
+.app-card .ac-top{display:flex;align-items:center;gap:8px;font-size:clamp(13px,1.05vw,16px);font-weight:500;color:var(--ink-2)}
+.app-card .ac-top img{width:clamp(18px,1.5vw,22px);height:clamp(18px,1.5vw,22px);border-radius:5px;object-fit:cover}
+.app-card b{font-size:clamp(52px,4.8vw,76px);font-weight:500;line-height:1;letter-spacing:-0.03em;margin-top:6px}
+.app-card .ac-sub{font-size:clamp(14px,1.15vw,17px);color:var(--ink-2)}
+.ac-bar{display:flex;gap:4px;height:clamp(8px,.7vw,10px);margin-top:clamp(10px,1vw,14px)}
+.ac-bar i{border-radius:4px}
+@keyframes hover{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.ac-sync{display:flex;align-items:center;gap:7px;font-size:clamp(12px,.95vw,14px);color:var(--muted);margin-top:clamp(10px,1vw,14px);padding-top:clamp(10px,1vw,14px);border-top:1px solid var(--line)}
+.ac-sync i{width:7px;height:7px;border-radius:50%;background:#7bd88f;box-shadow:0 0 0 3px rgba(123,216,143,.22)}
+.h-note{position:absolute;left:2%;top:46%;z-index:3;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);max-width:150px;line-height:1.35;animation:fadein .6s .6s both}
+.h-note i{width:7px;height:7px;border-radius:50%;background:#7bd88f;flex:none;box-shadow:0 0 0 4px rgba(123,216,143,.2)}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 2 PROOF: one normal scroll. Band in front, giant numbers slide behind it, six facts settle below */
+.proof{position:relative;padding-block:var(--sp);overflow:hidden}
+.batt-line{text-align:center;margin-top:var(--sp-h);font-size:clamp(18px,1.6vw,22px);font-weight:500}
+.proof-head{text-align:center;display:grid;gap:14px;justify-items:center}
+.proof-head .lead{max-width:600px}
+.pstage{position:relative;height:clamp(420px,30vw,620px);margin-block:var(--sp-h)}
+.pticker{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);overflow:hidden;white-space:nowrap;pointer-events:none}
+.ptrack{display:inline-flex;gap:96px;will-change:transform;padding-right:96px;animation:drift-x 60s linear infinite}
+@keyframes drift-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ptrack span{font-size:clamp(150px,16vw,250px);font-weight:500;letter-spacing:-0.05em;line-height:1;color:#edf1f8}
+.pglow{position:absolute;left:50%;top:50%;width:min(760px,90vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(66,133,244,.10),rgba(66,133,244,.03) 60%,rgba(255,255,255,0))}
+.pband{position:absolute;left:50%;top:50%;width:clamp(220px,17vw,340px);max-width:none;translate:-50% -50%;z-index:2;filter:drop-shadow(0 36px 46px rgba(30,34,60,.2));will-change:transform}
+.pfacts{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.pf{padding:clamp(28px,4vh,48px) 24px 0 0;display:grid;gap:6px;align-content:start;opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.pf + .pf{padding-left:clamp(22px,2vw,40px);border-left:1px solid var(--line)}
+.pfacts.in .pf{opacity:1;transform:none}
+.pfacts.in .pf:nth-child(2){transition-delay:.08s}.pfacts.in .pf:nth-child(3){transition-delay:.16s}.pfacts.in .pf:nth-child(4){transition-delay:.24s}.pfacts.in .pf:nth-child(5){transition-delay:.32s}.pfacts.in .pf:nth-child(6){transition-delay:.4s}
+.pf b{font-size:clamp(32px,3vw,46px);font-weight:500;line-height:1;letter-spacing:-0.03em}
+.pf b small{font-size:.45em;letter-spacing:0;margin-left:3px}
+.pf b.w{font-size:clamp(24px,2vw,30px);letter-spacing:-0.01em;line-height:1.1}
+.pf span{font-size:15px;color:var(--ink-2)}
+
+/* 3 NIGHT (autoplays) */
+.night{position:relative;padding-block:var(--sp);overflow:hidden;transition:background 1.2s}
+.night.dusk{background:linear-gradient(180deg,#fff 0%,#edf4f2 20%,#e2ece9 80%,#fff 100%)}
+.night.dawn{background:linear-gradient(180deg,#fff 0%,#f4f9f7 25%,#eef6f3 75%,#fff 100%)}
+.night-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(48px,6vw,140px);align-items:center}
+.night-vis{position:relative;display:grid;place-items:center;min-height:clamp(420px,34vw,660px)}
+/* Flow graphic: wrist sensors -> sync -> app outputs */
+.flow{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(40px,6vw,140px);margin-top:var(--sp-h)}
+.fhead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.fhead img{width:40px;height:40px;object-fit:contain;max-width:none}
+.fcol:last-child .fhead img{border-radius:10px;object-fit:cover}
+.fhead h3{font-size:15px;font-weight:500;color:var(--ink-2)}
+.flow ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.flow li{display:flex;align-items:center;gap:14px;font-size:17px;padding:14px 20px;border-radius:16px;background:rgba(255,255,255,.72);backdrop-filter:blur(6px)}
+.flow li svg{width:20px;height:20px;color:#2e7d74;flex:none}
+.fcol:last-child li svg{color:var(--primary)}
+.flow li .gi{width:20px;height:20px}
+.fmid{display:grid;justify-items:center;gap:12px;text-align:center}
+.fline{position:relative;width:100%;height:2px;border-radius:2px;background:linear-gradient(90deg,#2e7d74,#4285f4)}
+.fline::after{content:"";position:absolute;right:-2px;top:50%;width:8px;height:8px;border-top:2px solid #4285f4;border-right:2px solid #4285f4;transform:translateY(-50%) rotate(45deg)}
+.fline i{position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #4285f4;animation:packet 2.4s linear infinite}
+.fline i:nth-child(2){animation-delay:.8s}.fline i:nth-child(3){animation-delay:1.6s}
+@keyframes packet{from{left:0;opacity:0}15%{opacity:1}85%{opacity:1}to{left:100%;opacity:0}}
+.flabel{font-size:13px;color:var(--muted);line-height:1.35}
+.wa-strip{display:grid;grid-template-columns:1fr 1fr;margin-top:32px;padding-block:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wa-strip > div{padding-inline:28px}
+.wa-strip > div + div{border-left:1px solid var(--line)}
+.wa-strip h3{font-size:14px;font-weight:500;color:var(--muted);margin-bottom:12px}
+.wa-strip ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:17px}
+.night-vis img{width:min(clamp(440px,29vw,580px),100%);filter:drop-shadow(0 40px 50px rgba(20,22,50,.2));transition:filter 1.2s}
+.night.dusk .night-vis img{filter:drop-shadow(0 40px 50px rgba(20,22,50,.28)) brightness(.9)}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.halo{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(64,140,128,.18),transparent 70%);transition:opacity 1.2s;opacity:0}
+.night.dusk .halo{opacity:1}
+.night-copy{display:grid;gap:22px}
+.clock{font-size:clamp(56px,6vw,88px);font-weight:500;line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.night-state{font-size:18px;color:var(--ink-2);min-height:28px}
+.trace svg{width:100%;height:auto;display:block;overflow:visible}
+.trace .t{font-family:var(--font);font-size:12px;fill:#747775}
+.result{display:flex;gap:40px;transition:opacity .6s}
+.result div{display:grid}
+.result b{font-size:44px;font-weight:500;line-height:1.05;letter-spacing:-0.02em}
+.result span{font-size:14px;color:var(--ink-2)}
+.coachline{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink-2);transition:opacity .6s}
+.coachline img{width:18px;height:18px}
+.replay{justify-self:start}
+
+/* 4 CLOSER LOOK: Apple-style expandable list + large stage */
+.look{position:relative;padding-block:var(--sp);overflow:hidden}
+.plus{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:20px;line-height:1;transition:transform .3s;flex:none}
+.tr-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(40px,6vw,120px)}
+.tr-copy{display:grid;gap:14px;max-width:620px}
+.tr-qr{display:flex;align-items:center;gap:22px;padding:14px 28px 14px 14px;border-radius:36px;background:linear-gradient(120deg,#e8f0fe 0%,#efe7fd 55%,#fde8f1 100%);box-shadow:0 0 0 1px rgba(11,87,208,.14)}
+.tr-qr .qr{width:132px;height:132px;padding:10px;border-radius:24px;box-shadow:none}
+.tr-qr .qr canvas,.tr-qr .qr img{width:112px!important;height:112px!important}
+.tr-qr-t{display:grid;gap:2px;max-width:220px}
+.tr-qr-t b{font-size:24px;font-weight:500;line-height:1.2;margin-bottom:6px}
+.tr-rack{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.5vw,28px);margin-top:var(--sp-h);padding-top:28px}
+.tr-rack::before{content:"";position:absolute;left:8%;right:8%;bottom:54px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(66,133,244,.10),transparent);pointer-events:none}
+.tr-b{position:relative;border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:14px;font:inherit;color:var(--ink)}
+.tr-b img{height:clamp(220px,19vw,380px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(30,34,60,.16));transform:translateY(0) scale(.9);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tr-b:hover img{transform:translateY(-6px) scale(.94)}
+.tr-b[aria-checked="true"] img{transform:translateY(-18px) scale(1.04)}
+.tr-b .nm{display:grid;justify-items:center;line-height:1.3;font-size:15px;font-weight:500}
+.tr-b .nm small{font-size:12px;font-weight:400;color:var(--muted)}
+.tr-b .nm::after{content:"";width:6px;height:6px;border-radius:50%;margin-top:8px;background:var(--ink);opacity:0;transition:opacity .3s}
+.tr-b[aria-checked="true"] .nm::after{opacity:1}
+.tr-foot{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:var(--sp-h);padding-top:32px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tr-fit{display:flex;align-items:flex-start;gap:10px;color:var(--ink-2);max-width:640px}
+.tr-fit svg{color:#1e8e3e;flex:none;margin-top:3px}
+.tr-acts{display:flex;align-items:center;gap:24px}
+.tr-acts .quiet{font-weight:500}
+@media (max-width:900px){.tr-head{grid-template-columns:1fr;align-items:start}.tr-qr{justify-self:start}.tr-rack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}.tr-b{flex:0 0 132px;scroll-snap-align:center}.tr-b img{height:200px}}
+@media (max-width:640px){.tr-qr{display:none}}
+.qr{width:220px;height:220px;flex:none;display:grid;place-items:center;background:#fff;border-radius:28px;padding:16px;box-shadow:0 18px 44px rgba(25,30,60,.12)}
+.qr canvas,.qr img{width:188px!important;height:188px!important}
+
+/* Special editions */
+.editions{padding-block:120px;border-top:1px solid var(--line)}
+.ed-head{display:grid;gap:14px;max-width:820px;margin-bottom:56px}
+.ed-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ed{display:grid;gap:14px;align-content:start}
+.ed p{color:var(--ink-2);font-size:17px;max-width:520px}
+.ed-media{position:relative;margin-bottom:22px}
+.ed-photo{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:36px;display:block}
+.ed-band{position:absolute;right:-12px;bottom:-36px;width:30%;filter:drop-shadow(0 22px 26px rgba(20,24,40,.28))}
+.ed-buy{display:flex;align-items:center;gap:18px;margin-top:6px}
+.ed-buy b{font-size:22px;font-weight:500}
+
+/* 5 FREE HEALTH: band at the centre; Google's data cards drift in and settle into the app's layout */
+.gather{position:relative;background:#f5f3f0;padding-bottom:var(--sp-h)}
+.g-track{position:relative;height:200vh}
+.g-sum{display:grid;gap:22px;padding-top:8px}
+.g-sum-top{display:flex;justify-content:flex-end}
+.okpill{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:#e6f4ea;color:#137333;font-size:14px;font-weight:500}
+.g-tiles{display:grid;grid-template-columns:repeat(4,1fr)}
+.g-tiles > div{display:grid;gap:8px;align-content:start;padding:8px 28px 8px 0}
+.g-tiles > div + div{padding-left:28px;border-left:1px solid rgba(0,0,0,.08)}
+.g-tiles svg{width:26px;height:26px;color:var(--primary)}
+.g-tiles b{font-size:20px;font-weight:500}
+.g-tiles span{font-size:15px;color:var(--ink-2)}
+.g-opt{color:var(--muted);max-width:560px}
+.g-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:12px;padding-top:22px;border-top:1px solid rgba(0,0,0,.08)}
+.g-badges{display:grid;justify-items:end;gap:8px;text-align:right}
+.g-pin{position:sticky;top:60px;height:calc(100vh - 60px);min-height:820px;overflow:hidden}
+.g-head{position:absolute;top:clamp(48px,7vh,96px);left:0;right:0;text-align:center;display:grid;gap:12px;justify-items:center;z-index:3;padding-inline:24px}
+.g-head .h-section{font-size:clamp(28px,2.8vw,42px)}
+.g-stage{position:absolute;left:50%;top:calc(50% + 60px);width:0;height:0;transform:scale(var(--gs,1))}
+.g-band{position:absolute;left:-150px;top:-239px;width:300px;max-width:none;height:auto;filter:drop-shadow(0 34px 44px rgba(30,34,60,.2));will-change:transform,opacity;z-index:1}
+.gc{position:absolute;opacity:0;border-radius:22px;background:#fff;overflow:hidden;will-change:transform,opacity;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(40,40,60,.08);z-index:2}
+.gc > img{width:100%;height:100%;object-fit:cover;display:block}
+/* Final layout: a tall, narrow two-column stack shaped like a phone screen (no outline) */
+.g-photo{left:-180px;top:-330px;width:360px;height:170px}
+.g-sleep{left:-180px;top:-148px;width:174px;height:218px;background:#f3f0ff}
+.g-sleep img{object-fit:contain}
+.g-pills{left:6px;top:-148px;width:174px;height:218px;background:transparent;box-shadow:none;display:grid;gap:9px;overflow:visible}
+.gp{border-radius:18px;padding:8px 14px;display:grid;align-content:center;line-height:1.15;box-shadow:0 10px 30px rgba(40,40,60,.07)}
+.gp small{display:block;font-size:11px;opacity:.8}.gp b{display:block;font-size:20px;font-weight:500}
+.gp.steps{background:#9be8e0}.gp.ready{background:#bfe9c8}.gp.sleep{background:#ddd3fb}
+.g-heart{left:-180px;top:82px;width:174px;height:150px;display:grid;grid-template-rows:84px 1fr}
+.g-heart img{width:100%;height:84px;object-fit:cover}
+.g-hr{display:grid;gap:4px;padding:8px 14px;align-content:center}
+.g-hr b{font-size:14px;font-weight:500}
+.g-hr svg{width:100%;height:20px}
+.g-hr path{fill:none;stroke:#ea4335;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:180;animation:beat 2.4s linear infinite}
+@keyframes beat{from{stroke-dashoffset:180}to{stroke-dashoffset:-180}}
+.g-vitals{left:6px;top:82px;width:174px;height:150px;padding:14px;display:grid;gap:8px;align-content:start}
+.g-vitals b{font-size:14px;font-weight:500}
+.g-vitals div{display:flex;flex-wrap:wrap;gap:5px}
+.g-vitals span{font-size:11px;background:#eef1f6;border-radius:999px;padding:3px 8px}
+.g-guard{left:-180px;top:244px;width:360px;height:56px;border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 18px;font-size:14px}
+.g-guard .chev{margin-left:auto;font-size:22px;color:#5e5e5e}
+.g-cap{position:absolute;left:max(24px,calc(50% - 600px));top:calc(50% + 60px);transform:translateY(-50%);width:min(320px,24vw);font-size:clamp(22px,2vw,28px);line-height:1.25;font-weight:500;letter-spacing:-0.01em;opacity:0;transition:opacity .6s}
+.g-cap.on{opacity:1}
+@media (max-width:1180px){.g-cap{left:0;right:0;top:auto;bottom:56px;transform:none;width:auto;text-align:center;font-size:18px;padding-inline:24px}.g-note{display:none}}
+.g-note{position:absolute;right:max(24px,calc(50% - 600px));bottom:20px}
+
+/* 6 GEMINI COACH: band centre, abilities arrive on scroll */
+.coach{position:relative;height:200vh;background:#fff}
+.coach-pin{position:sticky;top:60px;height:calc(100vh - 60px);min-height:620px;overflow:hidden;display:grid;place-items:center}
+.coach-bg{position:absolute;inset:0;background:radial-gradient(38% 46% at 50% 55%,rgba(155,114,203,.18),transparent 70%),radial-gradient(30% 36% at 34% 40%,rgba(66,133,244,.14),transparent 70%),radial-gradient(30% 36% at 68% 66%,rgba(217,101,112,.10),transparent 70%)}
+.coach-head{position:absolute;top:clamp(48px,7vh,96px);left:0;right:0;text-align:center;display:grid;gap:12px;justify-items:center;z-index:3;padding-inline:24px}
+.coach-head .tag img{width:20px;height:20px}
+.coach-peek{position:absolute;z-index:4;width:220px;aspect-ratio:720/1300;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(40,30,90,.22);opacity:0;transform:translateY(8px) scale(.97);transition:opacity .25s,transform .25s;pointer-events:none}
+.coach-peek.show{opacity:1;transform:none}
+.coach-peek > *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.coach-peek > .on{display:block}
+.coach-band{position:relative;width:clamp(280px,25vw,380px);z-index:1;margin-top:170px}
+.coach-band img{width:100%;filter:drop-shadow(0 36px 46px rgba(60,40,140,.2))}
+.coach-left,.coach-right{position:absolute;z-index:2;top:calc(50% + 80px);transform:translateY(-50%);width:min(400px,26vw);display:grid;gap:22px;text-align:left}
+.coach-left{left:max(clamp(24px,5vw,96px),calc(50% - 744px))}
+.coach-right{right:max(clamp(24px,5vw,96px),calc(50% - 744px))}
+.count{font-size:16px;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ab-stage{display:grid}
+.ab{grid-area:1/1;display:grid;gap:10px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.ab.on{opacity:1;transform:none}
+.ab b{font-size:clamp(28px,2.6vw,38px);font-weight:500;line-height:1.15;letter-spacing:-0.015em}
+.ab p{font-size:18px;line-height:1.5;color:var(--ink-2)}
+.ab-index{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px;font-size:16px;color:var(--muted);border-left:2px solid var(--line)}
+.ab-index li{cursor:pointer;padding-left:14px;margin-left:-2px;border-left:2px solid transparent;transition:color .4s,border-color .4s}
+.ab-index li.on{color:var(--ink);border-left-color:var(--gem-2);font-weight:500}
+.coach-right{--tint:#efe7fd;--coach:#4b2a8c}
+.coach-right::before{content:"";position:absolute;inset:-60px -40px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,var(--tint),rgba(255,255,255,0));transition:background .6s}
+.chat{display:grid;gap:12px;min-height:330px;align-content:start}
+.msg{opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;font-size:18px;line-height:1.4}
+.msg.in{opacity:1;transform:none}
+.msg.user{justify-self:end;max-width:88%;background:#fff;border-radius:22px 22px 8px 22px;padding:14px 18px;box-shadow:0 10px 30px rgba(40,30,90,.10)}
+.msg.bot{justify-self:start;max-width:94%;background:var(--coach);color:#fff;border-radius:22px 22px 22px 8px;padding:14px 18px;display:grid;gap:6px;box-shadow:0 12px 30px rgba(40,30,90,.16)}
+.msg.bot .who{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;opacity:.85}
+.msg.bot .who img{width:14px;height:14px}
+.msg.typing{justify-self:start;display:flex;gap:5px;padding:14px 16px;background:#fff;border-radius:18px}
+.msg.typing i{width:7px;height:7px;border-radius:50%;background:#9aa0a6;animation:dot 1s infinite}
+.msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
+.msg.card{justify-self:start;width:88%;background:#fff;border-radius:20px;padding:14px 16px;display:grid;gap:8px;box-shadow:0 10px 30px rgba(40,30,90,.10);font-size:14px}
+.msg.card small{font-size:12px;color:var(--muted)}
+.msg.card b{font-size:26px;font-weight:500}.msg.card b span{font-size:14px;color:var(--muted)}
+.msg.card .bar{height:10px;border-radius:5px;background:#eee8fb}.msg.card .bar i{display:block;height:100%;border-radius:5px;background:#9b72cb}
+.msg.card svg{width:100%;height:40px}.msg.card path{fill:none;stroke:#1a73e8;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.msg.card .months{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.msg.card .chips{display:flex;flex-wrap:wrap;gap:6px}
+.msg.card .chips span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.msg.card .chips span.sel{background:#fde2ec;border-color:#f3b6cc;color:#8a1a4a;font-weight:500}
+.msg.note{justify-self:start;font-size:13px;color:var(--muted);max-width:90%}
+.ask{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:28px;padding:22px 24px;font-size:22px;line-height:1.4;box-shadow:0 18px 50px rgba(60,40,140,.14);min-height:120px}
+.ask img{width:26px;height:26px;margin-top:3px;flex:none}
+.caret{display:inline-block;width:2px;height:20px;background:var(--gem-2);margin-left:-8px;align-self:center;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.think{display:grid;gap:8px;padding:4px 6px}
+.think i{height:14px;border-radius:6px;background:linear-gradient(90deg,#e8eefc,#efe6fb,#fbe8ea,#e8eefc);background-size:300% 100%;animation:shimmer 2.4s linear infinite}
+.think i:nth-child(2){width:86%}.think i:nth-child(3){width:62%}
+@keyframes shimmer{to{background-position:-300% 0}}
+
+/* 7 FIT (70/30) */
+.fit{padding-block:var(--sp);border-top:1px solid var(--line)}
+.ed-row{display:grid;gap:14px;padding-top:28px;border-top:1px solid var(--line)}
+.ed-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.edc{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:stretch;padding:14px;border-radius:20px;background:var(--soft-2)}
+.edc img{width:64px;height:auto;max-width:none;align-self:center}
+.edc > div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.edc b{font-size:15px;font-weight:500}.edc .pr{font-size:14px;color:var(--ink-2)}
+.edc p{font-size:13px;color:var(--ink-2)}
+.edc .btn{margin-top:auto;height:34px}
+.edc p{margin-bottom:10px}
+.fit-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(56px,7vw,160px);align-items:center}
+.fit-vis{position:relative;display:grid;place-items:center;min-height:clamp(520px,40vw,780px)}
+.fit-vis::before{content:"";position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 60%,#fff),transparent 72%);transition:background .6s}
+.fit-vis img{position:relative;width:min(clamp(440px,30vw,580px),80%);filter:drop-shadow(0 36px 46px rgba(30,34,60,.16));transition:opacity .3s}
+.fit-out{position:absolute;left:0;right:0;bottom:0;text-align:center;display:grid;gap:6px;justify-items:center}
+.fit-out .h-sub{font-weight:500}
+.fit-out .size{font-size:15px;color:var(--ink-2)}
+.fit-q{display:grid;gap:clamp(24px,3.4vh,40px)}
+.fit-q .q{display:grid;gap:12px}
+.fit-q .q > span{font-size:15px;font-weight:500}
+.fit-q .opts{display:flex;gap:8px;flex-wrap:wrap}
+.fit-verdict{font-size:15px;color:var(--ink-2);display:grid;gap:14px}
+.fit-verdict b{color:var(--ink);font-weight:500}
+
+/* 8 PLANS (open) */
+.plans{padding-block:var(--sp);background:var(--soft-2)}
+.plans-head{text-align:center;display:grid;gap:16px;justify-items:center;margin-bottom:var(--sp-h)}
+.plans-head .lead{max-width:620px}
+.plan-grid{display:grid;grid-template-columns:1fr 1px 1fr;gap:clamp(56px,7vw,160px)}
+.plan-grid .div{background:var(--line)}
+.plan{display:grid;gap:22px;align-content:start}
+.plan .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.plan .price{font-size:44px;font-weight:500;line-height:1;letter-spacing:-0.02em}
+.plan .price small{font-size:16px;color:var(--muted);letter-spacing:0}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:22px}
+.plan li{display:grid;gap:2px}
+.plan li b{font-weight:500}
+.plan li span{display:none}
+.plan li b{font-size:18px}
+.plan .more{display:none}
+.plan.open .more{display:grid}
+.terms{font-size:12px;color:var(--muted)}
+
+/* 9 MOMENTS: loose collage, each photo drifting at its own speed */
+.collage{position:relative;height:clamp(630px,46vw,900px);margin-top:clamp(32px,4vh,56px)}
+.cm{position:absolute;margin:0;border-radius:22px;overflow:hidden;background:var(--soft);box-shadow:0 14px 36px rgba(25,30,60,.12);transition:opacity .4s,filter .4s;will-change:transform;animation:bob var(--bob,6s) ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.cm img{width:100%;height:100%;object-fit:cover;display:block}
+.cm .meta{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.cm .lab{background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500}
+.cm .shop{border:0;background:#fff;border-radius:999px;height:28px;padding:0 10px;font-size:12px;font-weight:500;color:var(--primary);cursor:pointer}
+.cm .play{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:4px;background:rgba(31,31,31,.7);color:#fff;border-radius:999px;padding:3px 9px 3px 5px;font-size:12px;font-weight:500}
+.cm.dim{opacity:.15;filter:grayscale(1)}
+.cm-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--cs,1));opacity:var(--co,1);transition:opacity .5s,transform .5s;width:min(380px,90%);display:grid;gap:14px;justify-items:center;text-align:center;z-index:5;padding:28px;border-radius:32px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* (previous carousel styles below are unused) */
+.moments{padding-top:var(--sp);overflow:hidden;position:relative}
+.mom-head{text-align:center;display:grid;gap:14px;justify-items:center}
+.mom-filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:clamp(28px,4vh,48px);position:relative;z-index:4}
+.arc{position:relative;height:780px;margin-top:8px;overflow:hidden}
+.mring{position:absolute;left:50%;top:270px;width:2400px;height:2400px;margin-left:-1200px;border-radius:50%;animation:spin 140s linear infinite;z-index:1}
+.arc:hover .mring{animation-play-state:paused}
+.aurora{position:absolute;left:0;right:0;bottom:0;height:440px;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)}
+.aurora i{position:absolute;bottom:-160px;width:620px;height:420px;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){left:6%;background:#4285f4}
+.aurora i:nth-child(2){left:30%;background:#34a853;opacity:.38;animation-duration:22s;animation-delay:-6s}
+.aurora i:nth-child(3){left:52%;background:#fbbc04;opacity:.36;animation-duration:20s;animation-delay:-3s}
+.aurora i:nth-child(4){left:72%;background:#ea4335;opacity:.32;animation-duration:24s;animation-delay:-9s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,-40px) scale(1.12)}100%{transform:translate(-60px,10px) scale(.95)}}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.mom{position:absolute;left:50%;top:50%;width:210px;height:280px;margin:-140px 0 0 -105px;border-radius:24px;overflow:hidden;background:var(--soft);transition:opacity .4s,filter .4s;box-shadow:0 12px 32px rgba(25,30,60,.12)}
+.mom img{width:100%;height:100%;object-fit:cover;display:block}
+.mom .meta{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.mom .lab{background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500}
+.mom .shop{border:0;background:#fff;border-radius:999px;height:28px;padding:0 10px;font-size:12px;font-weight:500;color:var(--primary);cursor:pointer}
+.mom .play{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:4px;background:rgba(31,31,31,.7);color:#fff;border-radius:999px;padding:3px 9px 3px 5px;font-size:12px;font-weight:500}
+.mom.dim{opacity:.18;filter:grayscale(1)}
+.arc-center{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);text-align:center;display:grid;gap:14px;justify-items:center;z-index:3;width:min(420px,90%)}
+.arc-center::before{content:"";position:absolute;inset:-60px -80px -40px;background:radial-gradient(closest-side,#fff 55%,rgba(255,255,255,0));z-index:-1}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(20,22,30,.42);display:grid;place-items:center;z-index:100;padding:16px}
+.sheet{background:#fff;border-radius:32px;width:min(560px,100%);padding:28px;display:grid;gap:20px;max-height:90vh;overflow:auto}
+.steps{display:flex;gap:6px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--primary)}
+.step-body{display:grid;gap:14px;min-height:190px;align-content:start}
+.drop{border:1.5px dashed #c4c7c5;border-radius:20px;padding:28px;text-align:center;color:var(--ink-2);display:grid;gap:6px}
+.field{display:grid;gap:6px;font-size:14px}
+.field input,.field textarea,.field select{font:inherit;border:1px solid #c4c7c5;border-radius:12px;padding:10px 12px}
+.check{display:flex;gap:10px;font-size:14px;align-items:flex-start}
+.sheet-foot{display:flex;justify-content:space-between;gap:12px}
+
+/* 10 HELP / FAQ / WHY */
+.help{padding-block:clamp(96px,11vh,160px);border-top:1px solid var(--line);text-align:center}
+.help .wrap{display:grid;gap:18px;justify-items:center}
+.faq{padding-block:var(--sp);border-top:1px solid var(--line)}
+.faq-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(56px,7vw,160px)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:clamp(19px,1.3vw,22px);font-weight:500;padding:clamp(22px,3vh,32px) 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:11px;height:11px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);transition:transform .25s;margin-right:6px;flex:none}
+details[open] summary::after{transform:rotate(-135deg)}
+details .a{color:var(--ink-2);padding:0 0 22px;display:grid;gap:8px;max-width:640px}
+.why{padding-block:clamp(80px,10vh,140px);border-top:1px solid var(--line)}
+.why-row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(32px,4vw,80px)}
+.why-row div{display:grid;gap:10px;font-size:17px;font-weight:500}
+.why-row svg{color:var(--primary)}
+footer{padding-block:48px;font-size:14px;color:var(--ink-2);background:var(--soft-2)}
+footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+footer h4{margin:0 0 10px;font-size:14px;font-weight:500;color:var(--ink)}
+footer a{display:block;color:var(--ink-2);padding:3px 0}
+.foot-note{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:grid;gap:6px}
+
+@media (max-width:600px){
+  .gather{height:auto}.g-pin{position:relative;top:0;height:auto;min-height:0;padding:150px 16px 60px;display:grid;gap:12px}.g-head{top:40px}.g-stage{position:static;width:auto;height:auto;display:grid;gap:12px}.g-band{position:relative;left:auto;top:auto;width:200px;justify-self:center;opacity:1!important;transform:none!important}.gc{position:relative;left:auto!important;top:auto!important;width:auto!important;transform:none!important;opacity:1!important}.g-cap,.g-note{position:static;opacity:1}
+}
+@media (max-width:640px){
+  .hero-grid{grid-template-columns:1fr;grid-template-rows:auto;row-gap:20px;min-height:0}
+  .rail-top,.rail-bottom,.h-stage{grid-column:1;grid-row:auto}
+  .h-stage{min-height:0;height:400px}
+  .app-card{width:170px;right:0;top:4%;padding:12px 14px}.app-card b{font-size:34px}
+  .h-note{display:none}
+  .h-fade{display:none}
+  .acts{width:100%}.acts .btn{flex:1;padding-inline:12px}
+  .store .tools{display:none}
+  .sn-left .name{display:none}
+  .store-mob{display:flex}
+}
+@media (max-width:900px){ .g-tiles{grid-template-columns:1fr 1fr;row-gap:20px}.g-tiles > div:nth-child(3){border-left:0;padding-left:0} .fit-grid > *{min-width:0} .wa-strip{grid-template-columns:1fr;row-gap:20px}.wa-strip > div + div{border-left:0} .flow{grid-template-columns:1fr}.fline{width:2px;height:40px;background:linear-gradient(#2e7d74,#4285f4)}.fline i,.fline::after{display:none} }
+@media (max-width:640px){ .g-tiles{grid-template-columns:1fr}.g-tiles > div + div{border-left:0;padding-left:0} .ed-cards{grid-template-columns:1fr} .g-sum-top{justify-content:flex-start} }
+@media (max-width:900px){ .subnav .sn-a{display:none} .subnav .sn-b,.subnav.b .sn-b{display:flex} .subnav .sn-pages{display:none} .store-mob{display:flex} }
+/* Sticky buy + review */
+.sticky-buy{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);z-index:45;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 40px rgba(25,30,60,.14);display:flex;align-items:center;gap:16px;padding:8px 8px 8px 12px;transition:transform .45s cubic-bezier(.2,.7,.2,1);max-width:calc(100% - 32px)}
+.sticky-buy.show{transform:translate(-50%,0)}
+.sticky-buy img{width:40px;height:40px;object-fit:contain}
+.sticky-buy .t{display:grid;line-height:1.2;font-size:14px;white-space:nowrap}
+.sticky-buy .t span{font-size:12px;color:var(--muted)}
+.review{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:46;background:#1f1f1f;color:#fff;border-radius:16px;padding:10px 12px;font-size:12px;display:grid;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.review .seg{display:flex;background:#3a3a3a;border-radius:999px;padding:3px}
+.review .seg button{border:0;background:none;color:#ddd;border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
+.review .seg button[aria-pressed="true"]{background:#fff;color:#1f1f1f;font-weight:500}
+
+/* Responsive */
+@media (max-width:1100px){ .store nav{display:none} }
+@media (max-width:900px){
+  .ov-sec{display:none}
+  .pfacts{grid-template-columns:1fr 1fr;row-gap:24px}.pf + .pf{border-left:0;padding-left:0}
+  .collage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-inline:16px}.cm{position:relative;left:auto!important;top:auto!important;width:auto!important;rotate:0deg!important}.cm-center{position:relative;left:auto;top:auto;transform:none;grid-column:1/-1;order:-1;width:auto}
+  .night-grid,.fit-grid,.faq-grid,.look-cols,.ed-grid{grid-template-columns:1fr}
+  .night-vis{min-height:380px}
+  .plan-grid{grid-template-columns:1fr}.plan-grid .div{display:none}
+  .coach{height:auto}.coach-pin{position:relative;height:auto;min-height:0;display:grid;gap:28px;padding:120px 24px 80px}
+  .coach-head{position:static}.coach-band{margin:0 auto}.coach-peek{display:none}
+  .coach-left,.coach-right{position:static;transform:none;width:auto}
+  .why-row,footer .cols{grid-template-columns:1fr 1fr}
+  .fit-vis{min-height:460px}
+}
+@media (max-width:640px){
+  .island-wrap{bottom:12px;margin-top:-90px}.buyrow{gap:14px;flex-wrap:wrap;white-space:normal;border-radius:28px;padding:14px}.buyrow .vr{display:none}
+  .hero-band{width:110vw}
+  .why-row,footer .cols{grid-template-columns:1fr}
+  .subnav .price-stack{display:none}
+  .arc{height:520px}.mring{width:1600px;height:1600px;margin-left:-800px}
+  .mom{width:160px;height:214px;margin:-107px 0 0 -80px}
+  .review{display:none}
+  .result{gap:24px}
+}
+</style>
+
+<div class="bf-banner" id="bfBanner" hidden>The wait is over. Black Friday deals have officially dropped.<a href="#">Shop now</a></div>
+
+<header class="store">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      Google Store
+    </div>
+    <nav aria-label="Store"><a href="#">Phones</a><a href="#">Fi Wireless</a><a href="#">Watches &amp; Trackers</a><a href="#">Laptops</a><a href="#">Glasses</a><a href="#">Earbuds</a><a href="#">Smart Home</a><a href="#">Accessories</a><a href="#">Offers</a><a href="#">Support</a></nav>
+    <span class="store-mob"><a href="specs.html">Tech Specs</a><a href="compare.html">Compare</a></span>
+    <div class="tools" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5c.8 0 1.4-.4 1.7-1l3.6-6.5A1 1 0 0 0 20.4 4H5.2l-.9-2H1zm16 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+    </div>
+  </div>
+</header>
+
+<div class="subnav" id="subnav">
+  <div class="wrap">
+    <div class="sn-left">
+      <span class="name">Google Fitbit Air</span>
+      <nav class="tabs sn-a" aria-label="Product pages"><a class="tab on" href="#overview" aria-current="page">Overview</a><a class="tab" href="specs.html">Tech Specs</a><a class="tab" href="compare.html">Compare</a></nav>
+      <nav class="tabs sn-b" aria-label="On this page" id="anchors"><a class="tab" href="#night">How it works</a><a class="tab" href="#health">Health</a><a class="tab" href="#plans">Plans</a><a class="tab" href="#coach">Coach</a><a class="tab" href="#fit">Find your fit</a><a class="tab" href="#faq">FAQ</a></nav>
+    </div>
+    <div class="buy">
+      <span class="sn-pages sn-b"><a href="specs.html">Tech Specs</a><a href="compare.html">Compare</a><i class="dv" aria-hidden="true"></i></span>
+      <div class="price-stack"><b class="js-price">From $99.99</b><small class="js-pay">or make 4 payments of $25.00</small></div><a class="btn btn-fill btn-sm" href="#">Buy</a>
+    </div>
+  </div>
+</div>
+
+<div class="offer-line" id="offerLine">
+  <div class="wrap" id="offerDefault">
+    <span>Start strong with 3 months of Google Health Premium on us.</span><a href="#plans">Try it on us</a><span style="color:var(--muted)">·</span>
+    <span class="offer-more"><button class="link js-more" aria-expanded="false">2 more offers</button></span>
+  </div>
+  <div class="wrap" id="offerBF" hidden>
+    <b style="font-weight:500">Black Friday deal:</b><span>Save $30 on the Google Fitbit Air Champagne Gold &amp; Obsidian Bundle. Ends 12/02.</span><a href="#overview" class="js-pick-bundle">Buy</a><span style="color:#999">·</span>
+    <span class="offer-more"><button class="link js-more" aria-expanded="false">3 more offers</button></span>
+  </div>
+</div>
+
+<main>
+<!-- 1 HERO: copy rail + product stage.
+     Why this works: the left rail lets a visitor understand, then choose. The stage shows the band on the left of the panel
+     and the app answer on the right, so "nothing on your wrist, everything in the app" reads at a glance without extra copy. -->
+<section class="hero" id="overview" aria-labelledby="h1">
+  <div class="scene sc-pk" aria-hidden="true">
+    <span class="sp tw" style="--x:31%;--y:6%;--w:clamp(20px,1.7vw,32px);--d:.05s;--b:3.6s"><img src="assets/pk-star-1.webp" alt=""></span>
+    <span class="sp" style="--x:38%;--y:11%;--w:clamp(70px,6vw,120px);--d:.15s;--b:9s"><img src="assets/pk-cloud-l.webp" alt=""></span>
+    <span class="sp tw" style="--x:55%;--y:4%;--w:clamp(16px,1.3vw,26px);--d:.25s;--b:4.4s"><img src="assets/pk-star-3.webp" alt=""></span>
+    <span class="sp" style="--x:66%;--y:5%;--w:clamp(60px,5vw,100px);--d:.3s;--b:8s"><img src="assets/pk-cloud-r.webp" alt=""></span>
+    <span class="sp tw" style="--x:95%;--y:38%;--w:clamp(18px,1.5vw,28px);--d:.35s;--b:3.2s"><img src="assets/pk-star-2.webp" alt=""></span>
+    <span class="sp tw" style="--x:43%;--y:48%;--w:clamp(14px,1.1vw,22px);--d:.4s;--b:5s"><img src="assets/pk-star-4.webp" alt=""></span>
+    <span class="sp tw" style="--x:47%;--y:30%;--w:clamp(16px,1.3vw,24px);--d:.45s;--b:4s"><img src="assets/pk-star-5.webp" alt=""></span>
+    <span class="sp" style="--x:40%;--y:80%;--w:clamp(110px,9vw,170px);--d:.35s;--b:7s"><img src="assets/pk-slowpoke.webp" alt=""></span>
+    <span class="sp" style="--x:66%;--y:84%;--w:clamp(90px,7.5vw,140px);--d:.5s;--b:6s"><img src="assets/pk-pikachu.webp" alt=""></span>
+    <span class="sp" style="--x:90%;--y:74%;--w:clamp(60px,5vw,90px);--d:.6s;--b:6.5s"><img src="assets/pk-bulbasaur.webp" alt=""></span>
+    <span class="sp" style="--x:51%;--y:88%;--w:clamp(80px,6.8vw,130px);--d:.7s;--b:7.5s"><img src="assets/pk-wooper.webp" alt=""></span>
+  </div>
+  <div class="scene sc-cu" aria-hidden="true">
+    <div class="cu-photo"><img src="assets/edition-curry.webp" alt=""></div>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="rail-top">
+      <p class="eyebrow" id="hEye">Google Fitbit Air</p>
+      <h1 id="h1" class="h-display">No screen.<br>Just answers.</h1>
+      <p class="lead" id="hLead">Wear it 24/7. See your sleep, heart and activity in the Google Health app.</p>
+    </div>
+    <div class="h-stage" id="hStage">
+      <div class="h-glow" aria-hidden="true"></div>
+      <div class="hero-band" id="heroBand"><img id="bandImg" class="js-band" src="assets/band-lavender.webp" alt="Google Fitbit Air in Lavender. The tracker is a smooth black pod with no screen."></div>
+      <div class="app-card" aria-label="In the Google Health app: Sleep Score 82, Good, 7 hours 54 minutes">
+        <span class="ac-top"><img src="assets/heart.webp" alt="">Google Health · Sleep</span>
+        <b>82</b>
+        <span class="ac-sub">Sleep Score · Good · 7h 54m</span>
+        <span class="ac-bar" aria-hidden="true"><i style="flex:3;background:#c9b8f9"></i><i style="flex:2;background:#7c5cf0"></i><i style="flex:4;background:#c9b8f9"></i><i style="flex:1.5;background:#a68cf5"></i><i style="flex:2.5;background:#c9b8f9"></i></span>
+        <span class="ac-sync"><i aria-hidden="true"></i>Synced from your wrist</span>
+      </div>
+    </div>
+    <div class="rail-bottom">
+      <div class="config">
+        <div class="eds" role="group" aria-label="Edition">
+          <button class="pill" aria-pressed="true" data-ed="classic">Classic</button>
+          <button class="pill" aria-pressed="false" data-ed="pokemon">Pokémon Sleep</button>
+          <button class="pill" aria-pressed="false" data-ed="curry">Stephen Curry</button>
+        </div>
+        <div class="swrow"><div class="swatches" role="radiogroup" aria-label="Color" id="swatches"></div><span class="cname">Color: <b id="colorName">Lavender</b></span></div>
+        <p class="bundle-note" id="bundleNote"></p>
+      </div>
+      <div class="buyline" id="heroActions">
+        <div class="hp"><b class="js-price">From $99.99</b><small class="js-pay">or make 4 payments of $25.00</small></div>
+        <div class="acts"><a class="btn btn-fill" href="#">Buy</a><a class="btn btn-out" href="#night" id="seeHow">See how it works</a></div>
+      </div>
+      <p class="fitline"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span id="fitLine">Included band fits wrists 130–210 mm.</span><a class="quiet" href="#fit">Find your fit →</a></p>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 2 PROOF: band in front, numbers behind, facts below -->
+<section class="proof" id="proof" aria-labelledby="proofH">
+  <div class="wrap proof-head">
+    <h2 id="proofH" class="h-section">Silence the noise.<br>Keep the insights.</h2>
+    <p class="lead">Designed to sit silently on your wrist, taking it all in without disrupting your flow – or your style.</p>
+  </div>
+  <div class="pstage" id="pstage">
+    <div class="pticker" aria-hidden="true"><div class="ptrack" id="ptrack"><span>12 g</span><span>7 days</span><span>5 min</span><span>50 m</span><span>No screen</span><span>12 g</span><span>7 days</span><span>5 min</span><span>50 m</span><span>No screen</span></div></div>
+    <div class="pglow" aria-hidden="true"></div>
+    <img class="pband" id="pband" src="assets/loop-obsidian.webp" alt="Google Fitbit Air in Obsidian, buckle side">
+  </div>
+  <div class="wrap">
+    <div class="pfacts" id="pfacts">
+      <div class="pf"><b>12<small>g</small></b><span>with band. 5.2 g without.</span></div>
+      <div class="pf"><b>7<small>days</small></b><span>of battery life, up to. Full charge in 90 min.</span></div>
+      <div class="pf"><b>5<small>min</small></b><span>of charging for 1 day of battery.</span></div>
+      <div class="pf"><b>50<small>m</small></b><span>water resistant.</span></div>
+      <div class="pf"><b class="w">Android + iPhone</b><span>Android 11.0+ · iOS 16.4+</span></div>
+      <div class="pf"><b class="w">No screen</b><span>Everything in the Google Health app.</span></div>
+    </div>
+    <p class="batt-line">Up to a week on a charge. Five minutes gives you a day.</p>
+  </div>
+</section>
+
+<!-- 3 A NIGHT WITH AIR (plays by itself) -->
+<section class="night" id="night" aria-labelledby="nightH">
+  <div class="wrap">
+    <div class="night-grid">
+      <div class="night-vis"><div class="halo"></div><img class="float" src="assets/band-fog.webp" alt="Google Fitbit Air in Fog overnight. No screen lights up."></div>
+      <div class="night-copy" aria-live="polite">
+        <span class="eyebrow">A night with Air</span>
+        <div class="clock" id="clock">10:00 PM</div>
+        <p class="night-state" id="nightState">On your wrist. Nothing to look at.</p>
+        <div class="trace">
+          <svg viewBox="0 0 420 120" role="img" aria-label="Sleep stages forming through the night">
+            <defs><clipPath id="clipNight"><rect id="clipRect" x="0" y="0" width="0" height="120"/></clipPath></defs>
+            <line x1="0" y1="96" x2="420" y2="96" stroke="#e1e3e4"/>
+            <g clip-path="url(#clipNight)"><path d="M0 14 C20 14 24 56 40 60 S60 86 80 86 S104 52 120 50 S140 34 150 36 S168 78 190 80 S214 56 230 52 S252 30 262 32 S280 70 300 66 S326 40 340 38 S360 24 372 26 S396 14 420 12" fill="none" stroke="#2e7d74" stroke-width="3" stroke-linecap="round"/></g>
+            <text class="t" x="0" y="116">10 PM</text><text class="t" x="196" y="116" text-anchor="middle">2 AM</text><text class="t" x="420" y="116" text-anchor="end">7 AM</text>
+          </svg>
+        </div>
+        <div class="result" id="result" style="opacity:0">
+          <div><b>82</b><span>Sleep Score · Good</span></div>
+          <div><b>7h 54m</b><span>asleep</span></div>
+          <div><b>89</b><span>Readiness</span></div>
+        </div>
+        <div class="coachline" id="coachline" style="opacity:0"><img src="assets/gemini-spark.webp" alt=""><span><span class="prem" style="font-weight:500">Premium</span> · Your coach turns the night into a plan for today.</span></div>
+        <button class="link replay" id="replay"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>Replay the night</button>
+      </div>
+    </div>
+    <div class="flow" aria-label="What happens on your wrist and what you see in the app">
+      <div class="fcol">
+        <div class="fhead"><img src="assets/band-fog.webp" alt=""><h3>On your wrist</h3></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg>Optical heart rate sensor</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2s-7 7.6-7 12.5A7 7 0 0 0 19 14.5C19 9.6 12 2 12 2z"/></svg>Red and infrared sensors for SpO2</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>Accelerometer + gyroscope</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 13V5a3 3 0 0 0-6 0v8a5 5 0 1 0 6 0zm-3 7a3 3 0 0 1-1-5.8V5a1 1 0 0 1 2 0v9.2A3 3 0 0 1 12 20z"/></svg>Temperature sensor · vibration motor</li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <div class="fhead"><img src="assets/heart.webp" alt=""><h3>In your app</h3></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.3 2a10 10 0 1 0 9.7 12.4A8 8 0 0 1 12.3 2z"/></svg>Sleep Score and Sleep Stages</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Readiness and Cardio Load</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1 3 5v6c0 5.6 3.8 10.7 9 12 5.2-1.3 9-6.4 9-12V5l-9-4z"/></svg>Health Guardian alerts</li>
+          <li><img src="assets/gemini-spark.webp" alt="" class="gi">Coaching with&nbsp;<span class="prem" style="font-weight:500">Premium</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:24px">Sleep trace is illustrative. Score, duration and Readiness values come from Google's own app imagery.</p>
+  </div>
+</section>
+
+<!-- 4 CLOSER LOOK: expandable feature list beside one large stage -->
+<section class="look" id="look" aria-labelledby="lookH">
+  <div class="wrap">
+    <div class="tr-head">
+      <div class="tr-copy">
+        <span class="eyebrow">Try it on in AR</span>
+        <h2 id="lookH" class="h-section">See it on your wrist.</h2>
+        <p class="lead">Pick a band, scan with your phone camera and hold up your wrist. Then add your favorite to your bag.</p>
+      </div>
+      <div class="tr-qr">
+        <div class="qr" id="qr" aria-label="QR code that opens the AR try-on on your phone"></div>
+        <div class="tr-qr-t"><span class="small">Trying on</span><b id="trName">Berry</b><span class="small">Point your phone camera here to open the AR try-on.</span></div>
+      </div>
+    </div>
+    <div class="tr-rack" id="trRack" role="radiogroup" aria-label="Choose a band to try on"></div>
+    <div class="tr-foot">
+      <p class="tr-fit"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>A seamless, micro-adjustable fit that sits comfortably and quietly, so you can wear it through work, workouts, and sleep.</p>
+      <div class="tr-acts"><a class="btn btn-out" id="trAR" href="ar.html?band=berry">Try it on now</a><button class="btn btn-fill" id="trChoose">Choose Berry</button><a href="specs.html" class="quiet">Explore all tech specs →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 FREE HEALTH: the band's data settles into the app's layout -->
+<section class="gather" id="health" aria-labelledby="freeH">
+  <div class="g-track" id="gTrack">
+  <div class="g-pin">
+    <div class="g-head">
+      <span class="eyebrow">Included with Google Fitbit Air</span>
+      <h2 id="freeH" class="h-section">Everything it notices. No subscription needed.</h2>
+    </div>
+    <div class="g-stage" id="gStage">
+      <img class="g-band" id="gBand" src="assets/loop-lavender.webp" alt="Google Fitbit Air in Lavender">
+      <div class="gc g-photo" data-k="photo"><img src="assets/outdoor-woman.webp" alt="Person wearing Google Fitbit Air outdoors"></div>
+      <div class="gc g-heart" data-k="heart"><img src="assets/heart.webp" alt="Google Health"><div class="g-hr"><b>Heart rate, 24/7</b><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M0 12 H30 L36 4 L42 20 L48 8 L52 12 H120"/></svg></div></div>
+      <div class="gc g-sleep" data-k="sleep"><img src="assets/sleep-score.webp" alt="Sleep score of 82 in the Google Health app"></div>
+      <div class="gc g-pills" data-k="pills">
+        <div class="gp steps"><small>Steps</small><b>8,532</b></div>
+        <div class="gp ready"><small>Readiness</small><b>89</b></div>
+        <div class="gp sleep"><small>Sleep</small><b>7h 54m</b><small>82 · Good</small></div>
+      </div>
+      <div class="gc g-vitals" data-k="vitals"><b>Vitals</b><div><span>SpO2</span><span>HRV</span><span>Breathing</span><span>Skin temp</span><span>Resting HR</span></div></div>
+      <div class="gc g-guard" data-k="guard"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e8e3e" d="M12 1 3 5v6c0 5.6 3.8 10.7 9 12 5.2-1.3 9-6.4 9-12V5l-9-4z"/></svg><span>Health Guardian runs in the background 24/7</span><span class="chev">›</span></div>
+    </div>
+    <p class="g-cap" id="gCap">From your wrist to the Google Health app. Sleep, heart, activity and AFib checks, all included.</p>
+  </div>
+  </div>
+  <div class="wrap g-sum">
+    <div class="g-tiles">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.3 2a10 10 0 1 0 9.7 12.4A8 8 0 0 1 12.3 2z"/></svg><b>Sleep</b><span>Sleep Score and Sleep Stages, every morning.</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg><b>Heart</b><span>24/7 heart rate, HRV, resting heart rate and AFib checks.</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Readiness</b><span>A daily Readiness score and Cardio Load.</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg><b>Activity</b><span>Steps, Active Zone Minutes, distance and calories.</span></div>
+    </div>
+    <div class="g-foot">
+      <p class="small g-opt">Coaching is optional with Google Health Premium: 3 months on us, then $9.99/mo. Cancel anytime.</p>
+      <div class="g-badges"><span class="okpill">✓ No subscription needed</span><span class="note">App values from Google's own Google Health app imagery.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 PLANS (open columns) -->
+<section class="plans" id="plans" aria-labelledby="plansH">
+  <div class="wrap">
+    <div class="plans-head">
+      <span class="eyebrow">Plans</span>
+      <h2 id="plansH" class="h-section">$99.99 once.<br>Premium is optional.</h2>
+      <p class="lead">Google Fitbit Air works fully with the free Google Health app. Add Premium for a personal coach built with Gemini.</p>
+    </div>
+    <div class="plan-grid">
+      <div class="plan">
+        <div class="top"><div style="display:grid;gap:4px"><h3 class="h-sub">Google Health app</h3><span class="small">Included with your Fitbit device</span></div><span class="price">$0</span></div>
+        <ul>
+          <li><b>Sleep tracking</b><span>Sleep score, duration, schedule, consistency, stages (Light, Deep, REM) and more.</span></li>
+          <li><b>Health metrics and vitals</b><span>Heart rate, HRV, breathing rate and quality, skin temperature, SpO2, weight and glucose levels.</span></li>
+          <li><b>Activity tracking</b><span>Steps, calories, distance, cardio load, readiness and exercise sessions.</span></li>
+          <li><b>Health Guardian features</b><span>High and low heart rate, Irregular Rhythm Notifications, Loss of Pulse Detection and Breathing Emergency alerts.</span></li>
+          <li class="more"><b>Nutrition and hydration logging</b><span>Meals, snacks, glucose levels and daily water intake.</span></li>
+          <li class="more"><b>Cycle and symptom tracking</b><span>Cycle history and period predictions.</span></li>
+          <li class="more"><b>Centralized medical records</b><span>Lab results, vaccinations, medications and allergies in one secure place.</span></li>
+          <li class="more"><b>Sharing your journey</b><span>Leaderboards, sharing with friends, sync with your favorite apps and devices.</span></li>
+        </ul>
+        <button class="link js-expand">Show all features</button>
+      </div>
+      <div class="div"></div>
+      <div class="plan">
+        <div class="top"><div style="display:grid;gap:4px"><h3 class="h-sub"><span class="prem">Google Health Premium</span></h3><span class="small">Everything in the app, plus a coach built with Gemini</span></div><div style="text-align:right"><span class="price">$9.99<small>/mo</small></span><div class="small">after 3 months on us</div></div></div>
+        <ul>
+          <li><b>A personal coach available 24/7</b><span>Tailored recommendations and science-backed answers.</span></li>
+          <li><b>Detailed sleep insights</b><span>Personalized sleep summaries and coaching insights.</span></li>
+          <li><b>Adaptive fitness plans</b><span>Weekly plans and workouts tailored to your goals and schedule.</span></li>
+          <li><b>Personalized daily guidance</b><span>Connects your sleep, activity and wellness metrics.</span></li>
+          <li class="more"><b>Advanced Health Guardian features</b><span>Blood pressure trends and insulin resistance levels.</span></li>
+          <li class="more"><b>Nutrition and metabolic coaching</b><span>Log meals via photos or chat for personalized insights.</span></li>
+          <li class="more"><b>Cycle aware coaching</b><span>Your cycle connected to your routine, sleep and activity.</span></li>
+          <li class="more"><b>Actionable medical records</b><span>Clear lab summaries and notes for doctor visits.</span></li>
+          <li class="more"><b>Premium content library</b><span>Hundreds of video workouts and guided mindfulness sessions.</span></li>
+        </ul>
+        <button class="link js-expand">Show all features</button>
+        <p class="terms">Automatically renews for $9.99/mo after trial; cancel anytime. Offer ends 05/26/27. New and returning users only; 1 trial per customer. Premium requires age 18+.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 GEMINI COACH: abilities arrive around the band -->
+<section class="coach" id="coach" aria-labelledby="coachH">
+  <div class="coach-pin" id="coachPin">
+    <div class="coach-bg"></div>
+    <div class="coach-head">
+      <span class="tag"><img src="assets/gemini-spark.webp" alt=""><span class="prem">Google Health Premium</span></span>
+      <h2 id="coachH" class="h-section">A coach built with Gemini.</h2>
+      <p class="lead" style="max-width:600px">Built with Gemini to deliver fitness, sleep, and health coaching that fits your goals – and your life.</p>
+    </div>
+    <div class="coach-band"><img src="assets/band-obsidian.webp" alt="Google Fitbit Air in Obsidian"></div>
+    <div class="coach-left" aria-live="polite">
+      <span class="count" id="abilN">01 / 05</span>
+      <div class="ab-stage">
+        <div class="ab on"><b>Guidance that adapts to your progress.</b><p>It all starts with a conversation. You tell Google Health Coach about your goals and routines, and it follows your lead with longer-term fitness plans and day-by-day sleep suggestions.</p></div>
+        <div class="ab"><b>Plans that adjust to the rest and recovery you need.</b><p>Every day is different. Get coaching that helps keeps you on track no matter what life brings, whether you’re managing sleep in a new time zone or adjusting workouts around an injury.</p></div>
+        <div class="ab"><b>Proactive insights for your health and wellness.</b><p>You set the vision. Google Health Coach supports you with guidance powered by a holistic view of your health, whether it’s spotting key trends or celebrating your wins.</p></div>
+        <div class="ab"><b>Stay in tune with your cycle.</b><p>Log your cycle, and Google Health Coach will connect it to your daily routine. Learn and understand how your hormones shift so you can plan your week with confidence.</p></div>
+        <div class="ab"><b>Find what fuels you.</b><p>Log your meals simply by snapping a photo. Then chat with your Google Health Coach to get personalised nutrition insights and guidance to power your day.</p></div>
+      </div>
+      <ol class="ab-index"><li class="on" tabindex="0">Guidance that adapts to your progress</li><li tabindex="0">Plans that adjust to rest and recovery</li><li tabindex="0">Proactive insights</li><li tabindex="0">Stay in tune with your cycle</li><li tabindex="0">Find what fuels you</li></ol>
+    </div>
+    <div class="coach-right" id="coachRight">
+      <span class="note">Coach conversation, as shown by Google</span>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <span class="note">3 months on us, then $9.99/mo. Cancel anytime.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 7 FIND YOUR FIT (70/30) -->
+<section class="fit" id="fit" aria-labelledby="fitH">
+  <div class="wrap fit-grid">
+    <div class="fit-vis">
+      <img id="fitImg" src="assets/band-lavender.webp" alt="Suggested band">
+      <div class="fit-out" aria-live="polite"><span class="h-sub" id="fitBand">Classic band</span><span class="size" id="fitSize">One size · fits wrists 130–210 mm</span></div>
+    </div>
+    <div class="fit-q">
+      <div style="display:grid;gap:12px"><span class="eyebrow">Find your fit</span><h2 id="fitH" class="h-section" style="font-size:clamp(32px,3.2vw,44px)">Which Air is yours?</h2></div>
+      <div class="q"><span>What matters most?</span><div class="opts" data-q="goal">
+        <button class="pill" aria-pressed="true" data-v="sleep">Sleep better</button><button class="pill" aria-pressed="false" data-v="train">Recover and train</button><button class="pill" aria-pressed="false" data-v="everyday">Everyday wellness</button><button class="pill" aria-pressed="false" data-v="cycle">My cycle</button></div></div>
+      <div class="q"><span>Where will you wear it most?</span><div class="opts" data-q="wear">
+        <button class="pill" aria-pressed="true" data-v="allday">All day and night</button><button class="pill" aria-pressed="false" data-v="workouts">Workouts</button><button class="pill" aria-pressed="false" data-v="evenings">Work and evenings</button></div></div>
+      <div class="q"><span>Wrist size</span><div class="opts" data-q="wrist">
+        <button class="pill" aria-pressed="false" data-v="s">130–165 mm</button><button class="pill" aria-pressed="false" data-v="m">165–175 mm</button><button class="pill" aria-pressed="false" data-v="l">175–210 mm</button><button class="pill" aria-pressed="true" data-v="x">Not sure</button></div></div>
+      <div class="fit-verdict" id="fitVerdict"></div>
+      <div class="ed-row">
+        <span class="clabel">Special editions</span>
+        <div class="ed-cards">
+          <div class="edc"><img src="assets/loop-pokemon.webp" alt="Pokémon Sleep Special Edition band"><div><b>Pokémon Sleep</b><span class="pr">$129.99</span><p>Sleepy Blue band. Pairs with the Pokémon Sleep app. <span class="note">Intended for ages 13+.</span></p><button class="btn btn-out btn-sm js-ed" data-ed="pokemon">Choose</button></div></div>
+          <div class="edc"><img src="assets/loop-curry.webp" alt="Stephen Curry Special Edition band"><div><b>Stephen Curry</b><span class="pr">$129.99</span><p>Rye band, Pyrite buckle. Sweatproof and moisture-wicking.</p><button class="btn btn-out btn-sm js-ed" data-ed="curry">Choose</button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIAL EDITIONS: partner banners -->
+<section class="promo" id="editions" aria-labelledby="promoH">
+  <div class="wrap">
+    <h2 id="promoH" class="visually-hidden">Special editions</h2>
+    <div class="promo-grid">
+      <article class="pb pk">
+        <img class="pb-photo" src="assets/pokemon-night.webp" alt="Pokémon Sleep Special Edition band with Pokémon illustrations">
+        <div class="pb-body">
+          <span class="eyebrow">Special Edition Pokémon Sleep</span>
+          <h3>Rest, reward, repeat.</h3>
+          <p>Establish healthy sleep habits by consistently tracking your rest with Google Fitbit Air. Then, wake up and discover new Pokémon in the Pokémon Sleep app. <span class="note">Product is intended for ages 13+.</span></p>
+          <div class="pb-buy"><b>$129.99</b><button class="btn btn-fill js-ed" data-ed="pokemon">Choose this edition</button></div>
+        </div>
+        <img class="pb-strap" src="assets/strip-pokemon.webp" alt="" aria-hidden="true">
+      </article>
+      <article class="pb sc">
+        <img class="pb-photo" src="assets/edition-curry.webp" alt="Stephen Curry wearing the Special Edition band">
+        <div class="pb-body">
+          <span class="eyebrow">Special Edition Stephen Curry</span>
+          <h3>Google Fitbit Air by Stephen Curry.</h3>
+          <p>Step up your game with the Special Edition Stephen Curry band. A water-resistant design makes it ultra sweatproof and moisture-wicking.</p>
+          <div class="pb-buy"><b>$129.99</b><button class="btn btn-fill js-ed" data-ed="curry">Choose this edition</button></div>
+        </div>
+        <img class="pb-strap" src="assets/strip-curry.webp" alt="" aria-hidden="true">
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 9 MOMENTS: a loose collage that drifts at different speeds -->
+<section class="moments" id="moments" aria-labelledby="momH">
+  <div class="wrap mom-head">
+    <span class="eyebrow">Moments with Fitbit Air</span>
+    <h2 id="momH" class="h-section">Worn by people,<br>not just pictured.</h2>
+  </div>
+  <div class="mom-filters" role="group" aria-label="Filter moments">
+    <button class="pill" aria-pressed="true" data-f="all">All</button><button class="pill" aria-pressed="false" data-f="sleep">Sleep</button><button class="pill" aria-pressed="false" data-f="workouts">Workouts</button><button class="pill" aria-pressed="false" data-f="everyday">Everyday</button><button class="pill" aria-pressed="false" data-f="style">Style</button>
+  </div>
+  <div class="collage" id="collage">
+    <div class="cm-center">
+      <p class="small">Share how you wear it. Every moment is reviewed before it appears.</p>
+      <button class="btn btn-fill js-upload"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zm7-16-6 6h4v6h4v-6h4l-6-6z"/></svg>Add your moment</button>
+      <p class="note">Illustrative placeholders using Google's own imagery.</p>
+    </div>
+  </div>
+</section>
+
+<section class="help" aria-labelledby="helpH">
+  <div class="wrap">
+    <h2 id="helpH" class="h-sub" style="font-size:clamp(26px,2.6vw,36px)">Choose Air if you want nothing on your wrist.</h2>
+    <p class="small" style="font-size:16px">Want a screen? See how it compares with the rest of the Google watches and trackers.</p>
+    <a class="btn btn-out" href="compare.html">Compare watches &amp; trackers</a>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faqH">
+  <div class="wrap faq-grid">
+    <div style="display:grid;gap:14px;align-content:start"><span class="eyebrow">Before you buy</span><h2 id="faqH" class="h-section">Good to know.</h2></div>
+    <div>
+      <details open><summary>Do I need a subscription?</summary><div class="a"><p>No. Your tracker works with the Google Health app, including sleep, heart rate, activity and Health Guardian features. Google Health Premium is optional and adds a personal coach built with Gemini.</p><p>New and returning users get 3 months of Premium on us. It automatically renews for $9.99/mo after the trial; cancel anytime.</p></div></details>
+      <details><summary>Does it work with iPhone?</summary><div class="a"><p>Yes. Use it with the Google Health app on Android 11.0 or newer, or Apple iOS 16.4 or newer. A Google account is required.</p></div></details>
+      <details><summary>How long does the battery last?</summary><div class="a"><p>Up to 7 days. A 5-minute charge gives you 1 day of battery; a full charge takes 90 minutes. We recommend charging your tracker every few days to ensure you are always tracking.</p></div></details>
+      <details><summary>Which band size am I?</summary><div class="a"><p>Textile and polyurethane bands are one size and fit wrists 130–210 mm around (Pokémon Sleep band 130–190 mm). Silicone bands come in Small (130–175 mm) and Large (165–210 mm).</p></div></details>
+      <details><summary>Can I swim with it?</summary><div class="a"><p>It's water resistant up to 50 meters. After getting the band wet, we recommend drying it, because it's best for your skin if the band is clean and dry.</p></div></details>
+      <details><summary>I use Fitbit today. Is the Fitbit app now the Google Health app?</summary><div class="a"><p>Yes. If you already have the Fitbit app installed, it will transition to the Google Health app on your next software update. A Google account is required to log in.</p></div></details>
+      <details><summary>Can I change bands?</summary><div class="a"><p>Yes. Swap to any accessory band style and go from work or play to sleep. Accessory bands are sold separately.</p></div></details>
+      <details><summary>What's the minimum age?</summary><div class="a"><p>Google Fitbit Air is intended for people 13 or older. You must be over 18 to enroll in Google Health Premium.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="whyH">
+  <div class="wrap" style="display:grid;gap:32px">
+    <h2 id="whyH" class="h-sub">Why buy on the Google Store.</h2>
+    <div class="why-row">
+      <div><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6 5.9 5.9 0 0 1-.7 2.8l1.5 1.5A8 8 0 0 0 12 4zm0 14a6 6 0 0 1-6-6c0-1 .3-2 .7-2.8L5.2 7.7A8 8 0 0 0 12 20v3l4-4-4-4v3z"/></svg>Trade in your old watch or tracker and save.</div>
+      <div><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 3 5v6c0 5.6 3.8 10.7 9 12 5.2-1.3 9-6.4 9-12V5l-9-4z"/></svg>Pixel Care+ for added protection.</div>
+      <div><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>Pay over time for your Google Fitbit Air.</div>
+      <div><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M20 8h-3V4H3a2 2 0 0 0-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5l-3-4zM6 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm13.5-9 2 2.5H17V9.5h2.5zM18 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>Free shipping and returns.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Orders</h4><a href="#">Tracking an order</a><a href="#">Shipping options</a><a href="#">Country availability</a></div>
+      <div><h4>Pixel Care+</h4><a href="#">Trade-in</a><a href="#">Financing</a><a href="#">Return Policy</a></div>
+      <div><h4>Support</h4><a href="#">Get help</a><a href="#">Repairs</a><a href="#">Contact us</a></div>
+      <div><h4>Sustainability</h4><a href="#">Device recycling</a><a href="#">Refurbished devices</a><a href="#">Google apps</a></div>
+    </div>
+    <div class="foot-note">
+      <span>Design concept for the Google Fitbit Air US product page. Product facts, prices, offers and imagery come from Google Store (captured 26 Nov 2026). Headline copy restates Google's own claims.</span>
+      <span>Heart rate: like all heart rate tracking technologies, accuracy is affected by physiology, location of device and different movements.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-buy" id="stickyBuy" aria-hidden="true">
+  <img class="js-band" src="assets/band-lavender.webp" alt="">
+  <div class="t"><b style="font-weight:500">Google Fitbit Air</b><span id="stickyMeta">Classic · Lavender · From $99.99</span></div>
+  <a class="btn btn-fill btn-sm" href="#">Buy</a>
+</div>
+
+<div class="review" aria-label="Review controls">
+  <span>Offer slot preview</span>
+  <div class="seg" role="group"><button aria-pressed="true" data-o="default">Default</button><button aria-pressed="false" data-o="bf">Black Friday</button></div>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalH">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="modalH" class="h-sub">Add your moment</h3><button class="link js-close" aria-label="Close" style="font-size:24px;color:var(--ink-2)">×</button></div>
+    <div class="steps" id="steps"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="step-body" id="stepBody"></div>
+    <div class="sheet-foot"><button class="btn btn-out btn-sm" id="back">Back</button><button class="btn btn-fill btn-sm" id="next">Next</button></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Google's colours (names + swatch hex from the live picker) -> Google's own cut-out renders
+  const COLORS={
+    classic:[
+      {id:'bundle',name:'Champagne Gold & Obsidian Bundle',hex:['#ECD2B8','#202124'],img:'obsidian',glow:'#ecd2b8'},
+      {id:'obsidian',name:'Obsidian',hex:['#202124'],img:'obsidian',glow:'#d9dbe2'},
+      {id:'lavender',name:'Lavender',hex:['#C9D0F6'],img:'lavender',glow:'#c9d0f6'},
+      {id:'berry',name:'Berry',hex:['#F64657'],img:'berry',glow:'#ffd3d7'},
+      {id:'fog',name:'Fog',hex:['#E7EFEE'],img:'fog',glow:'#d3ebe6'}],
+    pokemon:[{id:'pokemon',name:'Sleepy Blue',hex:['#2a46b8'],img:'pokemon',glow:'#cdd6fb'}],
+    curry:[{id:'curry',name:'Rye',hex:['#9a5a33'],img:'curry',glow:'#f3d8c6'}]
+  };
+  const PRICE={classic:'From $99.99',pokemon:'$129.99',curry:'$129.99'};
+  const PAY={classic:'or make 4 payments of $25.00',pokemon:'Special Edition',curry:'Special Edition'};
+  const ED_NAME={classic:'Classic',pokemon:'Pokémon Sleep',curry:'Stephen Curry'};
+  const state={ed:'classic',color:'lavender'};
+  const img=n=>'assets/band-'+n+'.webp';
+  const current=()=>COLORS[state.ed].find(c=>c.id===state.color)||COLORS[state.ed][0];
+
+  function renderSwatches(){
+    const box=$('#swatches'); box.innerHTML='';
+    COLORS[state.ed].forEach(c=>{
+      const b=document.createElement('button'); b.className='sw'; b.setAttribute('role','radio'); b.setAttribute('aria-label',c.name); b.title=c.name;
+      b.setAttribute('aria-checked',c.id===state.color);
+      const s=document.createElement('span'); s.style.background=c.hex.length>1?`linear-gradient(180deg,${c.hex[0]} 50%,${c.hex[1]} 50%)`:c.hex[0]; b.appendChild(s);
+      b.addEventListener('click',()=>{state.color=c.id; apply();}); box.appendChild(b);
+    });
+  }
+  // Each edition gets its own words, all Google's: the Classic hero line, and the Special Edition copy from Google's edition pages.
+  const COPY={classic:['Google Fitbit Air','No screen.<br>Just answers.','Wear it 24/7. See your sleep, heart and activity in the Google Health app.'],
+    pokemon:['Special Edition Pokémon Sleep','Rest, reward,<br>repeat.','Wake up and discover new Pokémon in the Pokémon Sleep app.'],
+    curry:['Google Fitbit Air by Stephen Curry','Step up<br>your game.','A water-resistant design makes it ultra sweatproof and moisture-wicking.']};
+  let shownEd='classic';
+  function setScene(ed){
+    if(ed===shownEd) return; shownEd=ed;
+    const heroEl=$('#overview'); heroEl.classList.toggle('t-pk',ed==='pokemon'); heroEl.classList.toggle('t-cu',ed==='curry');
+    const els=[$('#hEye'),$('#h1'),$('#hLead')], txt=COPY[ed];
+    const put=()=>{ els[0].textContent=txt[0]; els[1].innerHTML=txt[1]; els[2].textContent=txt[2]; };
+    if(reduce||!els[0].animate){ put(); return; }
+    Promise.all(els.map((e,i)=>e.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-12px)'}],{duration:220,delay:i*30,easing:'ease-in',fill:'forwards'}).finished)).then(()=>{
+      put(); els.forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:760,delay:80+i*90,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'})); });
+  }
+  function apply(){
+    const c=current(); state.color=c.id; renderSwatches(); setScene(state.ed);
+    $('#colorName').textContent=c.name;
+    document.documentElement.style.setProperty('--glow',c.glow);
+    const hero=$('#bandImg'); hero.style.opacity=0;
+    setTimeout(()=>{ $$('.js-band').forEach(e=>e.src=img(c.img)); hero.alt='Google Fitbit Air in '+c.name+'. The tracker is a smooth black pod with no screen.'; hero.style.opacity=1; renderFit(); },180);
+    $$('.js-price').forEach(e=>e.textContent=PRICE[state.ed]); $$('.js-pay').forEach(e=>e.textContent=PAY[state.ed]);
+    $$('.eds .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ed===state.ed));
+    $('#bundleNote').textContent=c.id==='bundle'?'Bundle includes the Metal Mesh Champagne Gold & Obsidian Performance Loop. Shown: Obsidian band.':'';
+    $('#stickyMeta').textContent=ED_NAME[state.ed]+' · '+c.name+' · '+PRICE[state.ed];
+    $('#fitLine').textContent=state.ed==='pokemon'?'Fits wrists 130–190 mm · Ages 13+.':'Included band fits wrists 130–210 mm.';
+  }
+  $$('.eds .pill').forEach(b=>b.addEventListener('click',()=>{state.ed=b.dataset.ed; state.color=state.ed==='classic'?'lavender':COLORS[state.ed][0].id; apply();}));
+  $$('.js-ed').forEach(b=>b.addEventListener('click',()=>{ state.ed=b.dataset.ed; state.color=b.dataset.ed; apply(); document.getElementById('overview').scrollIntoView({behavior:reduce?'auto':'smooth'}); }));
+
+  { const qb=new URLSearchParams(location.search).get('band');
+    if(qb==='curry'||qb==='pokemon'){ state.ed=qb; state.color=qb; }
+    else if(qb && COLORS.classic.some(c=>c.id===qb)){ state.ed='classic'; state.color=qb; } }
+
+  // Hero parallax: the half-cut band rises out of the fade as you scroll
+  if(!reduce){ const hb=$('#heroBand'); window.addEventListener('scroll',()=>{ const y=Math.min(window.scrollY,700); hb.style.transform=`translateY(${-y*0.06}px)`; },{passive:true}); }
+
+  // Offer slot
+  function setOffer(o){ const bf=o==='bf'; $('#offerDefault').hidden=bf; $('#offerBF').hidden=!bf; $('#offerLine').classList.toggle('bf',bf); $('#bfBanner').hidden=!bf; $$('.review button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===o)); closePop(); }
+  $$('.review button').forEach(b=>b.addEventListener('click',()=>setOffer(b.dataset.o)));
+  $('.js-pick-bundle').addEventListener('click',()=>{state.ed='classic'; state.color='bundle'; apply();});
+  const BASE=[['Trade in your old watch or tracker and save.','Get a credit with eligible watch or tracker trade-in.','Get estimate for trade-in'],['HSA/FSA eligible (excluding bundles).','Purchase with standard payment method, then submit your receipt to your HSA/FSA plan for reimbursement.','Learn more']];
+  const BFOFF=[['Start strong with 3 months of Google Health Premium on us.','Unlock personalized, adaptive coaching built with Gemini.','Try it on us']].concat(BASE);
+  let pop=null;
+  function closePop(){ if(pop){pop.remove(); pop=null; $$('.js-more').forEach(b=>b.setAttribute('aria-expanded','false'));} }
+  $$('.js-more').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); if(pop){closePop();return;}
+    const list=$('#offerLine').classList.contains('bf')?BFOFF:BASE; pop=document.createElement('div'); pop.className='offer-pop';
+    pop.innerHTML=list.map(o=>`<div><b>${o[0]}</b><span class="small">${o[1]}</span><a href="#">${o[2]}</a></div>`).join(''); b.parentElement.appendChild(pop); b.setAttribute('aria-expanded','true'); }));
+  document.addEventListener('click',e=>{ if(pop&&!pop.contains(e.target)) closePop(); });
+
+  // A night with Air: plays by itself when in view
+  const nightSec=$('#night'); let raf=null, t0=0, playing=false; const DUR=6500;
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  function fmt(m){const t=(22*60+m)%(24*60); let h=Math.floor(t/60), mi=t%60; const ap=h>=12?'PM':'AM'; h=h%12||12; return h+':'+String(mi).padStart(2,'0')+' '+ap;}
+  function drawNight(raw){
+    const p=ease(raw); const m=Math.floor(p*540); $('#clock').textContent=fmt(m);
+    $('#clipRect').setAttribute('width',(420*p).toFixed(1));
+    const done=raw>=1; nightSec.classList.toggle('dusk',p>0.03&&!done); nightSec.classList.toggle('dawn',done);
+    $('#nightState').textContent=done?'Good morning. Your night is in the app.':(p>0.03?'Tracking quietly. No screen, no glow.':'On your wrist. Nothing to look at.');
+    $('#result').style.opacity=done?1:0; $('#coachline').style.opacity=done?1:0;
+  }
+  function play(){ if(reduce){drawNight(1);return;} cancelAnimationFrame(raf); playing=true; t0=performance.now();
+    (function step(t){ const p=Math.min(1,(t-t0)/DUR); drawNight(p); if(p<1) raf=requestAnimationFrame(step); else playing=false; })(t0); }
+  new IntersectionObserver(([e])=>{ if(e.isIntersecting && !playing && $('#result').style.opacity!=='1') play(); },{threshold:.5}).observe(nightSec);
+  $('#replay').addEventListener('click',play);
+  $('#seeHow').addEventListener('click',()=>{ setTimeout(play, reduce?0:650); });
+  drawNight(reduce?1:0);
+
+  // Try it on: pick any of the six bands; the AR card names it and "Choose" carries it up to the hero picker.
+  const TRY=[['obsidian','Obsidian',''],['lavender','Lavender',''],['fog','Fog',''],['berry','Berry',''],['pokemon','Sleepy Blue','Pokémon Sleep'],['curry','Rye','Stephen Curry']];
+  const rack=$('#trRack'); let tryId='berry';
+  TRY.forEach(([id,name,ed])=>{ const b=document.createElement('button'); b.className='tr-b'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',id===tryId); b.dataset.id=id;
+    b.innerHTML=`<img src="assets/loop-${id}.webp" alt="Google Fitbit Air, ${ed?ed+' Special Edition, ':''}${name} band" loading="lazy"><span class="nm">${name}${ed?`<small>${ed}</small>`:'<small>Classic</small>'}</span>`;
+    b.addEventListener('click',()=>{ tryId=id; rack.querySelectorAll('.tr-b').forEach(x=>x.setAttribute('aria-checked',x===b)); $('#trName').textContent=ed?ed+' · '+name:name; $('#trChoose').textContent='Choose '+name; makeQR(); });
+    rack.appendChild(b); });
+  $('#trChoose').addEventListener('click',()=>{ if(tryId==='curry'||tryId==='pokemon'){state.ed=tryId;state.color=tryId;} else {state.ed='classic';state.color=tryId;} apply(); document.getElementById('overview').scrollIntoView({behavior:reduce?'auto':'smooth'}); });
+  const arURL=id=>new URL('ar.html?band='+id, location.href).href;
+  function makeQR(){ const q=$('#qr'); q.innerHTML=''; try{ new QRCode(q,{text:arURL(tryId),width:112,height:112,colorDark:'#1f1f1f',colorLight:'#ffffff'}); }catch(e){} const a=$('#trAR'); if(a) a.href='ar.html?band='+tryId; }
+  makeQR();
+
+  // Free health: the band sits at the centre with Google's data cards around it; on scroll the band shrinks away
+  // and the cards glide into a phone-shaped column (no device outline). Eased and smoothed.
+  const gSec=$('#gTrack'), gBand=$('#gBand'), gCap=$('#gCap'), gcs=$$('.gc');
+  const START={photo:[-420,-200,-6],sleep:[-460,70,-4],heart:[-300,250,5],pills:[420,-190,5],vitals:[450,90,-5],guard:[260,300,0]};
+  gcs.forEach(c=>{ const st=START[c.dataset.k]; const fx=c.offsetLeft+c.offsetWidth/2, fy=c.offsetTop+c.offsetHeight/2; c.dataset.dx=st[0]-fx; c.dataset.dy=st[1]-fy; c.dataset.r=st[2]; });
+  const smooth=x=>x*x*(3-2*x), clamp01=x=>Math.max(0,Math.min(1,x));
+  let gT=0,gC=0,gRaf=null;
+  function gDraw(k){
+    // Phase 1 (k 0.08 to 0.45): the band fades and sinks back. Phase 2 (k 0.18 to 0.95): cards fade in and travel to their slots, one after another.
+    const b=smooth(clamp01((k-0.08)/0.37));
+    gBand.style.opacity=String(1-b); gBand.style.transform=`scale(${1-0.25*b}) translateY(${16*b}px)`;
+    gcs.forEach((c,i)=>{ const l=smooth(clamp01((k-0.18-i*0.05)/0.55));
+      c.style.opacity=String(clamp01(l*2.2));
+      c.style.transform=`translate(${c.dataset.dx*(1-l)}px,${c.dataset.dy*(1-l)}px) rotate(${c.dataset.r*(1-l)}deg) scale(${0.92+0.08*l})`; });
+    gCap.classList.toggle('on',k>0.97);
+  }
+  function gFit(){ const pin=gSec.querySelector('.g-pin'); const sc=Math.min(1,(innerWidth-48)/1160,(pin.clientHeight-190)/680); $('#gStage').style.setProperty('--gs',Math.max(.5,sc).toFixed(3)); }
+  function gTarget(){ if(reduce||innerWidth<=600){gT=1;return;} const r=gSec.getBoundingClientRect(); gT=Math.max(0,Math.min(1,(-r.top)/Math.max(1,r.height-innerHeight)/0.85)); }
+  function gLoop(){ gC+=(gT-gC)*0.09; if(Math.abs(gT-gC)<0.0005) gC=gT; gDraw(gC); gRaf=Math.abs(gT-gC)>0.0005?requestAnimationFrame(gLoop):null; }
+  function gKick(){ gTarget(); if(!gRaf) gRaf=requestAnimationFrame(gLoop); }
+  window.addEventListener('scroll',gKick,{passive:true}); window.addEventListener('resize',()=>{ gFit(); gKick(); }); gFit(); gTarget(); gC=gT; gDraw(gC);
+
+  // Coach: abilities arrive one by one while the section is pinned
+  const coach=$('#coach'), abs=$$('.ab'), idx=$$('.ab-index li');
+  // Each title plays its conversation in the panel. Text is Google's own, taken from its coach animations.
+  const CHATS=[
+    {tint:'#dff5f1',coach:'#1f4f4b',steps:[['user',"I'm traveling this week and won't have access to a gym."],['typing'],['coach','Bring your running shoes! I\'ll switch your two indoor row workouts for outdoor runs.']]},
+    {tint:'#efe7fd',coach:'#4b2a8c',steps:[['typing'],['coach','You got 7h 14m sleep and a fair sleep score.'],['typing'],['coach','You were awake just over 1hr 32 min, which is more than usual.'],['card','<small>Awake · 17%</small><div class="bar"><i style="width:17%"></i></div>']]},
+    {tint:'#e3f0fb',coach:'#1d4a5e',steps:[['typing'],['coach','With a steady HRV increase over the last three months, your data is telling us what we want to hear.'],['card','<small>Heart rate variability</small><b>52 <span>ms</span></b><svg viewBox="0 0 200 40"><path d="M0 30 L25 28 L50 31 L75 24 L100 26 L125 18 L150 20 L175 12 L200 14"/></svg><div class="months"><span>Feb</span><span>Mar</span><span>Apr</span></div>']]},
+    {tint:'#fde8ef',coach:'#9c1d55',steps:[['card','<small>Log symptoms</small><div class="chips"><span>Light</span><span>Medium</span><span class="sel">Heavy</span><span>Spotting</span></div><div class="chips"><span class="sel">Cramps</span><span>Headache</span><span>Bloating</span><span>Back pain</span></div>'],['typing'],['coach','Day 1 cramps can be tough. Your resting heart rate is slightly higher than usual. Do you want to take it a little easier today?']]},
+    {tint:'#eef3e6',coach:'#33512b',steps:[['user',"Here's a photo of my lunch."],['typing'],['note','Example prompt. Log meals by snapping a photo, then chat for personalised nutrition insights.']]}
+  ];
+  let cur=-1, run=0;
+  const chat=$('#chat'), coachRight=$('#coachRight');
+  const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+  function bubble(cls,html){ const d=document.createElement('div'); d.className='msg '+cls; d.innerHTML=html; chat.appendChild(d); requestAnimationFrame(()=>d.classList.add('in')); return d; }
+  async function typeInto(el,text,token){ if(reduce){ el.textContent=text; return; } for(let i=1;i<=text.length;i++){ if(token!==run) return; el.textContent=text.slice(0,i); await wait(9); } }
+  async function playChat(n){ const token=++run, c=CHATS[n]; chat.innerHTML=''; coachRight.style.setProperty('--tint',c.tint); coachRight.style.setProperty('--coach',c.coach);
+    for(const st of c.steps){ if(token!==run) return;
+      if(st[0]==='user'){ const d=bubble('user',''); await typeInto(d,st[1],token); await wait(180); }
+      else if(st[0]==='typing'){ const d=bubble('typing','<i></i><i></i><i></i>'); await wait(520); d.remove(); }
+      else if(st[0]==='coach'){ const d=bubble('bot','<span class="who"><img src="assets/gemini-spark.webp" alt="">Coach</span><span class="t"></span>'); await typeInto(d.querySelector('.t'),st[1],token); await wait(280); }
+      else if(st[0]==='card'){ bubble('card',st[1]); await wait(250); }
+      else if(st[0]==='note'){ bubble('note',st[1]); }
+    } }
+  function showAb(n){ if(n===cur) return; cur=n; abs.forEach((a,i)=>a.classList.toggle('on',i===n)); idx.forEach((l,i)=>l.classList.toggle('on',i===n)); $('#abilN').textContent='0'+(n+1)+' / 05'; playChat(n); }
+  let lastN=-1;
+  function coachScroll(){ const r=coach.getBoundingClientRect(); const total=r.height-innerHeight; const p=Math.max(0,Math.min(0.999,-r.top/Math.max(1,total)));
+    const n=innerWidth<=900?0:Math.floor(p*5); if(n!==lastN){ lastN=n; showAb(n); } }
+  idx.forEach((l,i)=>{ l.addEventListener('click',()=>showAb(i)); l.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); showAb(i); } }); });
+  window.addEventListener('scroll',coachScroll,{passive:true}); window.addEventListener('resize',coachScroll); coachScroll();
+
+  // Find your fit (Google's band facts only)
+  const fit={goal:'sleep',wear:'allday',wrist:'x'};
+  const GOALS={
+    sleep:{free:'Sleep Score, Sleep Stages, SpO2 and skin temperature variation',prem:'detailed sleep insights and personalized sleep summaries'},
+    train:{free:'Cardio Load, Readiness with a daily goal, and 24/7 heart rate',prem:'adaptive fitness plans tailored to your goals and schedule'},
+    everyday:{free:'steps, active zone minutes, HRV and Health Guardian alerts',prem:'personalized daily guidance across sleep, activity and wellness'},
+    cycle:{free:'cycle and symptom tracking with period predictions',prem:'cycle aware coaching connected to your routine, sleep and activity'}
+  };
+  function renderFit(){
+    let band,size,image=current().img;
+    if(fit.wear==='workouts'){ band='Active band'; image='obsidian';
+      size={s:'Silicone · Small fits 130–175 mm',m:'Silicone · Small or Large both fit',l:'Silicone · Large fits 165–210 mm',x:'Silicone · Small 130–175 mm or Large 165–210 mm'}[fit.wrist]; }
+    else if(fit.wear==='evenings'){ band='Elevated Modern band'; image='obsidian'; size='Tracking you can take out on the town · sizes on the Buy page'; }
+    else { band=state.ed==='classic'?'Classic band':ED_NAME[state.ed]+' band'; size=state.ed==='pokemon'?'One size · fits wrists 130–190 mm':'One size · fits wrists 130–210 mm'; }
+    $('#fitBand').textContent=band; $('#fitSize').textContent=size; $('#fitImg').src=img(image);
+    const g=GOALS[fit.goal];
+    $('#fitVerdict').innerHTML=`<p><b>The free Google Health app covers this goal</b> with ${g.free}. <span class="prem" style="font-weight:500">Premium</span> adds ${g.prem}.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-fill" href="#overview">Choose this setup</a><a class="btn btn-out" href="#plans">Compare plans</a></div>`;
+  }
+  $$('.fit .opts').forEach(g=>g.addEventListener('click',e=>{ const b=e.target.closest('.pill'); if(!b) return; g.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',x===b)); fit[g.dataset.q]=b.dataset.v; renderFit(); }));
+
+  // Plans
+  $$('.js-expand').forEach(b=>b.addEventListener('click',()=>{ const p=b.closest('.plan'); const o=p.classList.toggle('open'); b.textContent=o?'Show fewer':'Show all features'; }));
+
+  // Moments: loose collage. Positions are hand-placed around the centre; each photo drifts at its own speed.
+  const MOMS=[
+    ['portrait','everyday style','Everyday','reel','', -2, 2,210,'3/4',-4,.10],
+    ['curry-life','workouts','Stephen Curry edition','clip','curry', 19, 0,240,'4/3', 3,.2],
+    ['edition-pokemon','sleep','Pokémon Sleep','','pokemon', 62, 1,190,'3/4',-2,.08],
+    ['berry-light','style','Berry','','berry', 78, 6,230,'4/3',-3,.14],
+    ['sky','everyday','Everyday','clip','', -3,52,220,'4/3', 3,.16],
+    ['fog-light','style','Fog','','fog', 18,44,170,'1/1',-5,.08],
+    ['mesh','style everyday','Metal mesh bundle','','bundle', 70,42,190,'1/1', 4,.18],
+    ['workout','workouts','Workouts','reel','', 89,44,180,'3/4',-3,.1],
+    ['wrist-lifestyle','everyday style','Everyday','reel','', 24,56,170,'3/4', 2,.12],
+    ['outdoor-woman','everyday workouts','Outdoors','','', 56,70,220,'4/3',-4,.2]
+  ];
+  const col=$('#collage');
+  MOMS.forEach(m=>{ const f=document.createElement('figure'); f.className='cm'; f.dataset.cat=m[1]; f.dataset.sp=m[10];
+    f.style.cssText=`left:${m[5]}%;top:${m[6]}%;width:clamp(${m[7]}px,${(m[7]/14.4).toFixed(2)}vw,${Math.round(m[7]*1.6)}px);aspect-ratio:${m[8]};rotate:${m[9]}deg`;
+    f.innerHTML=`<img src="assets/${m[0]}.webp" alt="${m[2]} moment" loading="lazy">${m[3]?`<span class="play"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>${m[3]==='reel'?'Reel':'Clip'}</span>`:''}<figcaption class="meta"><span class="lab">${m[2]}</span>${m[4]?`<button class="shop" data-shop="${m[4]}">Shop</button>`:''}</figcaption>`;
+    col.appendChild(f); });
+  const cms=$$('#collage .cm'), cmc=$('.cm-center');
+  cms.forEach((f,i)=>{ f.style.setProperty('--bob',(5+(i%4))+'s'); f.style.setProperty('--bd',(-i*0.7)+'s'); });
+  function cmOffsets(){ const W=col.offsetWidth, H=col.offsetHeight; cms.forEach((f,i)=>{ const cx=f.offsetLeft+f.offsetWidth/2, cy=f.offsetTop+f.offsetHeight/2; f.dataset.dx=W/2-cx; f.dataset.dy=H/2-cy; f.dataset.rs=((i%2?1:-1)*(4+i%5)); }); }
+  let mT=0,mC=0,mRaf=null;
+  function mDraw(e){ cms.forEach((f,i)=>{ const l=Math.max(0,Math.min(1,(e-i*0.025)/0.7)); const k=l*l*(3-2*l);
+      f.style.transform=`translate(${f.dataset.dx*(1-k)}px,${f.dataset.dy*(1-k)}px) rotate(${f.dataset.rs*(1-k)}deg) scale(${0.82+0.18*k})`; f.style.zIndex=String(Math.round(20-k*10)); });
+    const c=Math.max(0,Math.min(1,(e-0.78)/0.2)); cmc.style.setProperty('--co',c); cmc.style.setProperty('--cs',0.94+0.06*c); }
+  function mTarget(){ if(reduce||innerWidth<=900){mT=1;return;} const r=col.getBoundingClientRect(); mT=Math.max(0,Math.min(1,(innerHeight*0.95-r.top)/(innerHeight*0.75))); }
+  function mLoop(){ mC+=(mT-mC)*0.08; if(Math.abs(mT-mC)<0.0005) mC=mT; mDraw(mC); mRaf=Math.abs(mT-mC)>0.0005?requestAnimationFrame(mLoop):null; }
+  function mKick(){ mTarget(); if(!mRaf) mRaf=requestAnimationFrame(mLoop); }
+  cmOffsets(); window.addEventListener('scroll',mKick,{passive:true}); window.addEventListener('resize',()=>{ cmOffsets(); mKick(); }); mTarget(); mC=mT; mDraw(mC);
+  $$('.mom-filters .pill').forEach(b=>b.addEventListener('click',()=>{ $$('.mom-filters .pill').forEach(x=>x.setAttribute('aria-pressed',x===b)); const f=b.dataset.f;
+    cms.forEach(m=>m.classList.toggle('dim',f!=='all'&&!m.dataset.cat.split(' ').includes(f))); }));
+  col.addEventListener('click',e=>{ const b=e.target.closest('.shop'); if(!b) return; const v=b.dataset.shop;
+    if(v==='curry'||v==='pokemon'){state.ed=v;state.color=v;} else {state.ed='classic';state.color=v;} apply(); document.getElementById('overview').scrollIntoView({behavior:reduce?'auto':'smooth'}); });
+
+  // Upload flow
+  const STEPS=[
+    ['Choose a photo or video','<div class="drop"><b style="font-weight:500">Drop a photo or video here</b><span class="small">or choose a file · JPG, PNG, MP4</span><input type="file" id="up-file" accept="image/*,video/*" style="justify-self:center"></div>'],
+    ['Tag it','<div class="field"><label for="up-use">What were you doing?</label><select id="up-use"><option>Sleep</option><option>Workouts</option><option>Everyday</option><option>Style</option></select></div><div class="field"><label for="up-band">Which band?</label><select id="up-band"><option>Obsidian</option><option>Lavender</option><option>Berry</option><option>Fog</option><option>Champagne Gold &amp; Obsidian Bundle</option><option>Pokémon Sleep</option><option>Stephen Curry</option></select></div>'],
+    ['Caption and description','<div class="field"><label for="up-cap">Caption</label><input id="up-cap" placeholder="Say something about your moment"></div><div class="field"><label for="up-alt">Describe the image for people using screen readers</label><textarea id="up-alt" rows="3" placeholder="For example: Lavender band on my wrist on a morning run"></textarea></div>'],
+    ['Rights and consent','<label class="check"><input type="checkbox" id="up-own"> I took this photo or video and own the rights to it.</label><label class="check"><input type="checkbox" id="up-ok"> Google Store may show it on this page with my first name.</label><label class="check"><input type="checkbox" id="up-people"> Everyone shown has agreed to be featured.</label>'],
+    ['Submitted','<div class="drop" style="border-style:solid"><b style="font-weight:500">Thanks. Your moment is pending review.</b><span class="small">We check every submission before it appears.</span></div>'],
+    ['Approved','<div class="drop" style="border-style:solid;background:#e6f4ea"><b style="font-weight:500">Your moment is live.</b><span class="small">It now appears in Moments with Fitbit Air, tagged with your band.</span></div>']
+  ];
+  let si=0;
+  function renderStep(){ $('#modalH').textContent=STEPS[si][0]; $('#stepBody').innerHTML=STEPS[si][1]; $$('#steps i').forEach((x,i)=>x.classList.toggle('on',i<=si));
+    $('#back').style.visibility=si===0||si>=4?'hidden':'visible'; $('#next').textContent=si===3?'Submit':si===4?'Preview approved state':si===5?'Done':'Next'; }
+  function openModal(){ si=0; renderStep(); $('#modal').hidden=false; $('#next').focus(); }
+  function closeModal(){ $('#modal').hidden=true; }
+  $$('.js-upload').forEach(b=>b.addEventListener('click',openModal));
+  $('#next').addEventListener('click',()=>{ if(si===5){closeModal();return;} si++; renderStep(); });
+  $('#back').addEventListener('click',()=>{ if(si>0){si--; renderStep();} });
+  $('.js-close').addEventListener('click',closeModal);
+  $('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){closeModal(); closePop();} });
+
+  // Sticky buy + sub-nav state
+  const sticky=$('#stickyBuy');
+  new IntersectionObserver(([e])=>{ const show=!e.isIntersecting&&e.boundingClientRect.top<0; sticky.classList.toggle('show',show); sticky.setAttribute('aria-hidden',!show); }).observe($('#heroActions'));
+  // Sub-nav: State A while the hero is in view, State B (flat anchors) after it. Scrollspy marks the section in view.
+  const subnav=$('#subnav'), anchors=$$('#anchors a');
+  new IntersectionObserver(([e])=>{ subnav.classList.toggle('b',!e.isIntersecting&&e.boundingClientRect.top<0); },{threshold:0,rootMargin:'-124px 0px 0px 0px'}).observe($('#overview'));
+  const spy=new IntersectionObserver(es=>es.forEach(en=>{ if(!en.isIntersecting) return; anchors.forEach(a=>{ const on=a.getAttribute('href')==='#'+en.target.id; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); }); }),{rootMargin:'-45% 0px -50% 0px'});
+  anchors.forEach(a=>{ const sec=document.querySelector(a.getAttribute('href')); if(sec) spy.observe(sec); });
+  // Proof: parallax only. The number strip slides sideways, the band drifts, the facts settle in once.
+  const pst=$('#pstage'), ptrack=$('#ptrack'), pband=$('#pband'), pfacts=$('#pfacts');
+  function proofPar(){ const r=pst.getBoundingClientRect(); const q=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));
+    if(!reduce){ pband.style.transform=`translateY(${(0.5-q)*140}px) rotate(${(q-0.5)*-8}deg)`; } }
+  window.addEventListener('scroll',proofPar,{passive:true}); proofPar();
+  new IntersectionObserver(([e])=>{ if(e.isIntersecting) pfacts.classList.add('in'); },{threshold:.3}).observe(pfacts);
+
+  apply();
+})();
+</script>
+
+</body></html>
