@@ -1,4 +1,15 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* How it works in three steps: plain, no boxes, hairline above, one blue icon each */
+.steps3{list-style:none;margin:clamp(40px,5vh,64px) auto clamp(40px,5vh,64px);padding:0;max-width:1120px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.steps3 li{display:grid;gap:6px;align-content:start;padding:28px 28px 0 0}
+.steps3 li + li{padding-left:28px;border-left:1px solid var(--line)}
+.st-ic{width:44px;height:44px;border-radius:50%;background:var(--pc);color:var(--primary);display:grid;place-items:center;margin-bottom:8px}
+.st-ic svg{width:24px;height:24px}
+.st-n{font-size:13px;font-weight:500;color:var(--muted)}
+.steps3 b{font-size:clamp(20px,1.6vw,24px);font-weight:500;letter-spacing:-0.01em;line-height:1.25}
+.steps3 li > span:last-child{font-size:16px;color:var(--ink-2)}
+@media (max-width:640px){.steps3{grid-template-columns:1fr;border-top:0;margin-block:28px}.steps3 li{grid-template-columns:44px 1fr;column-gap:16px;padding:16px 0;border-top:1px solid var(--line)}.steps3 li + li{padding-left:0;border-left:0}.st-ic{grid-row:1/4;margin:0}}
+</style></head><body>
 <meta name="robots" content="noindex,nofollow">
 <title>Fitbit Air Redesign</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -619,7 +630,7 @@ summary::after{content:"";width:11px;height:11px;border-right:2px solid var(--in
 details[open] summary::after{transform:rotate(-135deg)}
 details .a{color:var(--ink-2);padding:0 0 22px;display:grid;gap:8px;max-width:640px}
 .why{padding-block:clamp(80px,10vh,140px);border-top:1px solid var(--line)}
-.why-row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(32px,4vw,80px)}
+.why-row{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(32px,4vw,80px)}
 .why-row div{display:grid;gap:10px;font-size:17px;font-weight:500}
 .why-row svg{color:var(--primary)}
 footer{padding-block:48px;font-size:14px;color:var(--ink-2);background:var(--soft-2)}
@@ -1212,30 +1223,6 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
   
 </section>
 
-<!-- 2 PROOF: band in front, numbers behind, facts below -->
-<section class="proof" id="proof" aria-labelledby="proofH">
-  <div class="wrap proof-head">
-    <h2 id="proofH" class="h-section">Silence the noise.<br>Keep the insights.</h2>
-    <p class="lead">Designed to sit silently on your wrist, taking it all in without disrupting your flow – or your style.</p>
-  </div>
-  <div class="pstage" id="pstage">
-    <div class="pticker" aria-hidden="true"><div class="ptrack" id="ptrack"><span>12 g</span><span>7 days</span><span>5 min</span><span>50 m</span><span>No screen</span><span>12 g</span><span>7 days</span><span>5 min</span><span>50 m</span><span>No screen</span></div></div>
-    <div class="pglow" aria-hidden="true"></div>
-    <div class="pband" id="pband" role="img" aria-label="Google Fitbit Air, shown in its six colours"><img class="on" src="assets/loop-obsidian.webp" alt=""><img src="assets/loop-lavender.webp" alt=""><img src="assets/loop-fog.webp" alt=""><img src="assets/loop-berry.webp" alt=""><img src="assets/loop-pokemon.webp" alt=""><img src="assets/loop-curry.webp" alt=""></div>
-  </div>
-  <div class="wrap">
-    <div class="pfacts" id="pfacts">
-      <div class="pf"><b>12<small>g</small></b><span>with band. 5.2 g without.</span></div>
-      <div class="pf"><b>7<small>days</small></b><span>of battery life, up to. Full charge in 90 min.</span></div>
-      <div class="pf"><b>5<small>min</small></b><span>of charging for 1 day of battery.</span></div>
-      <div class="pf"><b>50<small>m</small></b><span>water resistant.</span></div>
-      <div class="pf"><b class="w">Android + iPhone</b><span>Android 11.0+ · iOS 16.4+</span></div>
-      <div class="pf"><b class="w">No screen</b><span>Everything in the Google Health app.</span></div>
-    </div>
-    <p class="batt-line">Up to a week on a charge. Five minutes gives you a day.</p>
-  </div>
-</section>
-
 <!-- 3 A NIGHT WITH AIR (plays by itself) -->
 <section class="night" id="night" aria-labelledby="nightH">
   <div class="wrap">
@@ -1244,6 +1231,11 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
       <h2 id="nightH" class="h-section">Nothing on your wrist.<br>Everything you need by morning.</h2>
       <p class="lead">Wear it to bed. When you wake, your Sleep Score, heart rate and Readiness are waiting in the Google Health app.</p>
     </div>
+    <ol class="steps3" aria-label="How it works in three steps">
+      <li><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7.5" y="2" width="9" height="20" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></span><span class="st-n">Step 1</span><b>Wear it, day and night.</b><span>No screen to check, nothing to tap.</span></li>
+      <li><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12h4.5l2.2-5.5 4.3 11 2.3-5.5H22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="st-n">Step 2</span><b>It tracks quietly.</b><span>Heart rate, sleep and activity, around the clock.</span></li>
+      <li><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 18H7V5h10v14z"/><path d="M9 15l2-3 2 2 2-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="st-n">Step 3</span><b>See it in Google Health.</b><span>Scores and trends, free in the app.</span></li>
+    </ol>
     <div class="scn-tabs" role="tablist" aria-label="How it works, in three moments">
       <button role="tab" aria-selected="true" data-i="0">Night</button><button role="tab" aria-selected="false" data-i="1">Workout</button><button role="tab" aria-selected="false" data-i="2">Your day</button>
     </div>
@@ -1299,6 +1291,30 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 2 PROOF: band in front, numbers behind, facts below -->
+<section class="proof" id="proof" aria-labelledby="proofH">
+  <div class="wrap proof-head">
+    <h2 id="proofH" class="h-section">Silence the noise.<br>Keep the insights.</h2>
+    <p class="lead">Designed to sit silently on your wrist, taking it all in without disrupting your flow – or your style.</p>
+  </div>
+  <div class="pstage" id="pstage">
+    <div class="pticker" aria-hidden="true"><div class="ptrack" id="ptrack"><span>12 g</span><span>7 days</span><span>5 min</span><span>50 m</span><span>No screen</span><span>12 g</span><span>7 days</span><span>5 min</span><span>50 m</span><span>No screen</span></div></div>
+    <div class="pglow" aria-hidden="true"></div>
+    <div class="pband" id="pband" role="img" aria-label="Google Fitbit Air, shown in its six colours"><img class="on" src="assets/loop-obsidian.webp" alt=""><img src="assets/loop-lavender.webp" alt=""><img src="assets/loop-fog.webp" alt=""><img src="assets/loop-berry.webp" alt=""><img src="assets/loop-pokemon.webp" alt=""><img src="assets/loop-curry.webp" alt=""></div>
+  </div>
+  <div class="wrap">
+    <div class="pfacts" id="pfacts">
+      <div class="pf"><b>12<small>g</small></b><span>with band. 5.2 g without.</span></div>
+      <div class="pf"><b>7<small>days</small></b><span>of battery life, up to. Full charge in 90 min.</span></div>
+      <div class="pf"><b>5<small>min</small></b><span>of charging for 1 day of battery.</span></div>
+      <div class="pf"><b>50<small>m</small></b><span>water resistant.</span></div>
+      <div class="pf"><b class="w">Android + iPhone</b><span>Android 11.0+ · iOS 16.4+</span></div>
+      <div class="pf"><b class="w">No screen</b><span>Everything in the Google Health app.</span></div>
+    </div>
+    <p class="batt-line">Up to a week on a charge. Five minutes gives you a day.</p>
   </div>
 </section>
 
@@ -1532,6 +1548,7 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
   <div class="wrap" style="display:grid;gap:32px">
     <h2 id="whyH" class="h-sub">Why buy on the Google Store.</h2>
     <div class="why-row">
+      <div><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"/></svg>No subscription required. Core tracking is free in the Google Health app.</div>
       <div><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6 5.9 5.9 0 0 1-.7 2.8l1.5 1.5A8 8 0 0 0 12 4zm0 14a6 6 0 0 1-6-6c0-1 .3-2 .7-2.8L5.2 7.7A8 8 0 0 0 12 20v3l4-4-4-4v3z"/></svg>Trade in your old watch or tracker and save.</div>
       <div><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 3 5v6c0 5.6 3.8 10.7 9 12 5.2-1.3 9-6.4 9-12V5l-9-4z"/></svg>Pixel Care+ for added protection.</div>
       <div><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>Pay over time for your Google Fitbit Air.</div>
