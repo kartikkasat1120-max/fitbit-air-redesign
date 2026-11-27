@@ -18,7 +18,10 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px)}
 a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:8px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(clamp(24px,5vw,96px),env(safe-area-inset-left,0px));padding-right:max(clamp(24px,5vw,96px),env(safe-area-inset-right,0px))}
+.wrap{max-width:none;margin:0 auto;padding-left:max(var(--gl),env(safe-area-inset-left,0px));padding-right:max(var(--gl),env(safe-area-inset-right,0px))}
+.store .wrap,.subnav .wrap{padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+:root{--pad:clamp(24px,5vw,96px);--gl:calc(var(--pad) + 152px)}
+@media (max-width:900px){:root{--gl:var(--pad)}}
 h1,h2,h3{font-weight:500;margin:0;text-wrap:balance;letter-spacing:-0.01em}p{margin:0}
 .eyebrow{font-size:15px;font-weight:500;color:var(--ink-2)}
 .h-display{font-size:clamp(56px,7vw,104px);line-height:1.02;letter-spacing:-0.03em}
@@ -169,29 +172,145 @@ footer{padding-block:40px;background:var(--soft-2);font-size:12px;color:var(--mu
 .scale{position:absolute;left:0;right:0;bottom:0;height:34px;border-top:1px solid var(--ink-2);background:repeating-linear-gradient(90deg,var(--ink-2) 0 1px,transparent 1px 10%) top/100% 10px no-repeat}
 .scale{border-right:1px solid transparent}
 .scale span{position:absolute;top:16px;transform:translateX(-50%);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-/* BATTERY: seven cells, one per day */
-.battery{position:relative;padding-block:clamp(120px,14vh,200px);background:var(--soft-2);overflow:hidden}
-.batt-band{position:absolute;right:-6vw;top:8%;height:clamp(360px,36vw,620px);width:auto;rotate:-14deg;opacity:.9;filter:drop-shadow(0 30px 40px rgba(30,34,60,.14));pointer-events:none}
-.battery .wrap{position:relative}
-.cells{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(8px,1vw,16px);padding:14px;border-radius:40px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 50px rgba(30,34,60,.08);max-width:1100px;margin-inline:auto}
-.cells i{height:clamp(72px,8vw,120px);border-radius:26px;background:#eef1f4;position:relative;overflow:hidden}
-.cells i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#5bd17a,#1e8e3e);transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.cells.in i::after{transform:none}
-.cells.in i:nth-child(1)::after{transition-delay:0s;background:linear-gradient(180deg,#8be0a1,#34a853)}
-.cells.in i:nth-child(2)::after{transition-delay:.12s}.cells.in i:nth-child(3)::after{transition-delay:.24s}.cells.in i:nth-child(4)::after{transition-delay:.36s}.cells.in i:nth-child(5)::after{transition-delay:.48s}.cells.in i:nth-child(6)::after{transition-delay:.6s}.cells.in i:nth-child(7)::after{transition-delay:.72s}
-.cell-days{display:flex;justify-content:space-between;max-width:1100px;margin:14px auto 0;padding-inline:30px;font-size:14px;color:var(--muted)}
-.bstats{display:grid;grid-template-columns:repeat(3,1fr);max-width:1100px;margin:clamp(64px,8vh,104px) auto 0;text-align:center}
-.bstats > div{display:grid;gap:6px;padding-inline:16px}
+/* BATTERY: heading, three numbers, a 7-day battery meter in Google blue, then the band rising from the bottom edge */
+.battery{position:relative;padding-top:clamp(120px,14vh,200px);padding-bottom:0;background:var(--soft-2);overflow:hidden}
+.battery .wrap{position:relative;display:grid;justify-items:center}
+.bstats{display:grid;grid-template-columns:repeat(3,auto);margin:clamp(40px,5vh,64px) auto 0;text-align:center}
+.bstats > div{display:grid;gap:8px;padding-inline:clamp(28px,3.2vw,64px)}
 .bstats > div + div{border-left:1px solid var(--line)}
-.bstats b{font-size:clamp(56px,5.6vw,96px);font-weight:500;line-height:1;letter-spacing:-0.04em}
-.bstats b small{font-size:.34em;letter-spacing:0;margin-left:6px;color:var(--ink-2)}
-.bstats span{font-size:17px;color:var(--ink-2)}
+.bstats b{font-size:clamp(48px,4.4vw,84px);font-weight:500;line-height:1;letter-spacing:-0.04em}
+.bstats b small{font-size:.34em;letter-spacing:0;margin-left:4px;color:var(--ink-2)}
+.bstats span{font-size:clamp(14px,1vw,17px);color:var(--ink-2)}
+.batt{display:grid;gap:12px;justify-items:stretch;width:min(640px,100%);margin-top:clamp(44px,5.6vh,72px)}
+.batt-shell{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(5px,.5vw,8px);padding:clamp(6px,.5vw,8px);border-radius:clamp(18px,1.4vw,24px);background:#fff;border:2px solid #c2d3f2;box-shadow:0 1px 2px rgba(11,87,208,.06),0 18px 40px rgba(11,87,208,.10)}
+.batt-shell::after{content:"";position:absolute;right:calc(-1 * clamp(9px,.7vw,12px));top:50%;width:clamp(7px,.55vw,9px);height:38%;transform:translateY(-50%);border-radius:0 6px 6px 0;background:#c2d3f2}
+.cells i{display:block;height:clamp(40px,3.4vw,58px);border-radius:clamp(10px,.9vw,15px);background:#eef3fd;position:relative;overflow:hidden}
+.cells i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.cells i::before{content:"";position:absolute;left:0;right:0;top:0;height:45%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));z-index:1;border-radius:inherit}
+.cells.in i::after{transform:none}
+.cells i:nth-child(1){--c:#0b57d0}.cells i:nth-child(2){--c:#1a64dc}.cells i:nth-child(3){--c:#2b73e8}.cells i:nth-child(4){--c:#4285f4}.cells i:nth-child(5){--c:#6a9ef6}.cells i:nth-child(6){--c:#8ab4f8}.cells i:nth-child(7){--c:#a8c7fa}
+.cells.in i:nth-child(2)::after{transition-delay:.1s}.cells.in i:nth-child(3)::after{transition-delay:.2s}.cells.in i:nth-child(4)::after{transition-delay:.3s}.cells.in i:nth-child(5)::after{transition-delay:.4s}.cells.in i:nth-child(6)::after{transition-delay:.5s}.cells.in i:nth-child(7)::after{transition-delay:.6s}
+.cell-days{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(5px,.5vw,8px);padding-inline:clamp(8px,.6vw,10px);font-size:clamp(12px,.85vw,14px);color:var(--muted);text-align:center}
+.cell-days span:not(:first-child):not(:last-child){visibility:hidden}
+.batt-stage{position:relative;width:100%;height:clamp(240px,20vw,390px);margin-top:clamp(40px,5vh,64px);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+/* The loop lies on its side, clasp to the right, as in the reference: rotated 90°, only its upper arc shows. */
+.batt-band{--bw:clamp(420px,32.7vw,628px);position:absolute;left:50%;top:calc(var(--bw) * -0.2647 + 18px);translate:-50% 0;rotate:90deg;width:var(--bw);height:auto;max-width:none;pointer-events:none}
 /* Lineup colour names, sitting in the fade under each band */
 .lineup{z-index:0}
 .lnames{position:absolute;left:0;right:0;bottom:22px;height:24px;z-index:2;pointer-events:none}
 .lnames span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:clamp(13px,1vw,16px);font-weight:500;color:var(--ink-2)}
 @media (max-width:1000px){.dimset{grid-template-columns:1fr;justify-items:center}.dv.l{justify-items:center;text-align:center}.dv.r{grid-auto-flow:column;gap:48px;text-align:center}.batt-band{display:none}}
 @media (max-width:640px){.rb{font-size:12px;padding:0 12px;height:44px}.rb span{overflow:hidden;text-overflow:ellipsis;margin-right:6px}.scale span{font-size:10px}.bstats{grid-template-columns:1fr;gap:28px}.bstats > div + div{border-left:0}.cells i{border-radius:14px}.lnames span{font-size:11px}}
+
+/* ================= MOBILE (phones, up to 640 px) ================= */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:640px){
+  :root{--pad:16px;--gl:16px}
+  /* Product bar: the three pages as tabs + one Buy. The page heading names the product. */
+  .subnav .name{display:none}
+  .subnav nav{display:flex!important;gap:0}
+  .subnav nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;font-size:14px}
+  .subnav .btn{height:40px;padding:0 18px}
+}
+@media (max-width:640px){
+  /* Size ruler: the band name sits above its bar so nothing is cut off */
+  .rb{height:40px;margin-top:30px;padding:0 14px;justify-content:flex-end;overflow:visible}
+  .rb span{position:absolute;left:0;bottom:calc(100% + 6px);overflow:visible!important;margin:0!important;white-space:nowrap;font-size:13px;color:var(--ink-2)}
+  .rb b{font-size:13px}
+  .scale span{font-size:11px}
+}
+@media (max-width:1000px){
+  /* Battery: keep the band lying under the meter on small screens, scaled to the width */
+  .batt-band{display:block;--bw:min(420px,58vw)}
+  .batt-stage{height:min(300px,48vw);margin-top:32px}
+}
+
+/* MOBILE v2: same frame as the Overview page (floating tab pill, buy bar fixed at the bottom, compact centred type) */
+@media (max-width:640px){
+  body{margin:0}
+  :root{--sp:56px}
+  .h-display{font-size:34px!important;line-height:1.1!important}
+  .h-section{font-size:28px!important;line-height:1.15!important;letter-spacing:-0.02em!important}
+  .lead{font-size:15px!important;line-height:1.5!important}
+  .eyebrow{font-size:13px!important}
+  .c-head{margin-bottom:32px!important;gap:10px}
+  .store .wrap{height:52px}
+  .subnav{top:calc(8px + env(safe-area-inset-top,0px));background:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none;margin-top:8px}
+  .subnav .wrap{height:auto!important;justify-content:center;padding:0!important}
+  .subnav .wrap > div:first-child{gap:0!important}
+  .subnav nav{pointer-events:auto;padding:4px;border-radius:999px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(25,30,60,.12),0 0 0 1px rgba(31,31,31,.05)}
+  .subnav nav a{min-height:38px!important;padding:0 15px!important;color:var(--ink)!important}
+  .subnav nav a.on{background:#d3e3fd!important;color:#0b57d0!important}
+  .subnav .buy{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:45;pointer-events:auto;display:flex!important;justify-content:space-between;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:24px;background:#fff;border:1px solid rgba(31,31,31,.06);box-shadow:0 20px 48px rgba(25,30,60,.16),0 6px 16px rgba(25,30,60,.08)}
+  .subnav .buy::before{content:"Google Fitbit Air";font-size:15px;font-weight:500;position:absolute;left:16px;top:10px}
+  .subnav .buy .price{display:block!important;text-align:left;margin-top:18px}
+  .subnav .buy .price b{font-size:12px;font-weight:400;color:var(--ink-2)}
+  .subnav .buy .price small{font-size:11px}
+  .subnav .buy .btn{height:44px!important;padding:0 24px!important;font-size:15px}
+  main{padding-bottom:96px}
+  footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:640px){
+  .nums{padding-block:24px 56px}
+  .nums .row{gap:10px;border-top:0}
+  .num{padding:16px!important;border:0!important;border-radius:20px;background:var(--soft-2,#f6f8fc);gap:4px}
+  .num b{font-size:30px}.num span{font-size:13px}
+  .sensor{grid-template-columns:28px 1fr;gap:12px;padding:16px 0}
+  .sensor svg{width:22px;height:22px}
+  .sensor b{font-size:17px}.sensor span{font-size:14px}
+  .big7{font-size:72px}
+  .dv b{font-size:44px}.dv span{font-size:14px}
+  .bstats b{font-size:40px}.bstats span{font-size:13px}
+  .lineup{height:240px}
+  /* What's inside: a smaller band so the sensor list follows quickly */
+  .inside-pin{padding-block:56px 40px!important;gap:24px!important}
+  .inside-vis{height:auto}
+  .inside-vis::before{width:240px}
+  .inside-vis img{width:190px;max-height:none}
+  /* Band size: tracker on top, its three dimensions as a row of small cards, then the size chart in a soft card */
+  .size{padding-block:56px!important}
+  .dimset{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;justify-items:stretch!important}
+  .dimvis{grid-column:1/-1;order:-1;justify-self:center;margin-bottom:8px}
+  .dimvis img{width:170px!important;height:auto}
+  .dv.r{display:contents!important}
+  .dv.l,.dv.r > div{display:grid!important;justify-items:center!important;text-align:center!important;gap:2px;padding:14px 6px;border-radius:16px;background:var(--soft-2,#f6f8fc)}
+  .dv b{font-size:26px!important;letter-spacing:-0.02em}
+  .dv span{font-size:12px!important}
+  .size .cap{font-size:12px;text-align:center;margin-top:12px}
+  .ruler{margin-top:28px!important;padding:18px 16px 52px!important;border-radius:20px;background:var(--soft-2,#f6f8fc)}
+  .ruler .rb{background:#e3eaf6}
+  .ruler .rb.one{background:#c9d6f8}
+  .scale{left:16px!important;right:16px!important;bottom:14px!important}
+  .scale span:nth-child(even){display:none}
+  /* Battery: the three numbers side by side as small white cards, then the 7-day meter and the band */
+  .battery{padding-top:56px!important}
+  .bstats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%;margin-top:0!important}
+  .bstats > div{padding:14px 6px!important;border:0!important;border-radius:16px;background:#fff;justify-items:center;gap:4px!important}
+  .bstats b{font-size:28px!important}
+  .bstats b small{font-size:.42em!important}
+  .bstats span{font-size:12px!important;line-height:1.3}
+  .batt{margin-top:28px!important}
+  .cells i{height:36px!important;border-radius:10px!important}
+  .cell-days{font-size:11px!important}
+}
+
+/* MOBILE pass 3: full specifications as one grouped list card (settings-app style), compact type */
+@media (max-width:640px){
+  .full{padding-block:64px!important}
+  .full-grid{gap:20px!important}
+  .full-grid > div:first-child{justify-items:center;text-align:center;gap:8px!important}
+  .full-grid > div:last-child{background:var(--soft-2,#f6f8fc);border-radius:20px;padding:0 16px}
+  .full details{border-bottom:1px solid #e3e6ea}
+  .full details:last-child{border-bottom:0}
+  .full summary{font-size:15px;padding:16px 0;min-height:48px}
+  .full summary::after{width:8px;height:8px}
+  .full details ul{font-size:13.5px;line-height:1.45;gap:8px;padding:0 0 16px}
+  .full details li{padding-left:12px;position:relative}
+  .full details li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;border-radius:50%;background:#9aa0a6}
+  .nums{padding-block:16px 48px!important}
+  #inside .head{text-align:center;justify-items:center}
+  .sensor{padding:14px 0!important}
+}
 </style>
 </head>
 <body>
@@ -243,7 +362,6 @@ footer{padding-block:40px;background:var(--soft-2);font-size:12px;color:var(--mu
       <div class="sensor"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M15 13V5a3 3 0 0 0-6 0v8a5 5 0 1 0 6 0zm-3 7a3 3 0 0 1-1-5.8V5a1 1 0 0 1 2 0v9.2A3 3 0 0 1 12 20z"/></svg><div><b>Device temperature sensor</b><span>Skin temperature variation is available in the Google Health app.</span></div></div>
       <div class="sensor"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7z"/></svg><div><b>3-axis accelerometer + gyroscope</b><span>Saves 7 days of detailed motion data, minute by minute.</span></div></div>
       <div class="sensor"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M0 15h2V9H0v6zm3 2h2V7H3v10zm19-8v6h2V9h-2zm-3 8h2V7h-2v10zM16.5 3h-9C6.7 3 6 3.7 6 4.5v15c0 .8.7 1.5 1.5 1.5h9c.8 0 1.5-.7 1.5-1.5v-15c0-.8-.7-1.5-1.5-1.5z"/></svg><div><b>Vibration motor</b><span>Built into the tracker.</span></div></div>
-      <p class="note" style="margin-top:18px">Sensor list from Google's spec sheet.</p>
     </div>
   </div>
 </section>
@@ -269,18 +387,18 @@ footer{padding-block:40px;background:var(--soft-2);font-size:12px;color:var(--mu
 </section>
 
 <section class="battery" aria-labelledby="battH">
-  <img class="batt-band" src="assets/band-fog.webp" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="c-head"><span class="eyebrow">Battery and charging</span><h2 id="battH" class="h-section">Charge for minutes.<br>Wear it for days.</h2></div>
-    <div class="cells" id="cells" aria-label="Up to 7 days of battery life">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-    <div class="cell-days" aria-hidden="true"><span>Day 1</span><span>Day 7</span></div>
     <div class="bstats">
       <div><b>7<small>days</small></b><span>of battery life, up to</span></div>
       <div><b>5<small>min</small></b><span>of quick charging = 1 day</span></div>
       <div><b>90<small>min</small></b><span>from 0 to 100%</span></div>
     </div>
+    <div class="batt">
+      <div class="batt-shell cells" id="cells" role="img" aria-label="Up to 7 days of battery life"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cell-days" aria-hidden="true"><span>Day 1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>Day 7</span></div>
+    </div>
+    <div class="batt-stage" aria-hidden="true"><img class="batt-band" src="assets/loop-fog.webp" alt=""></div>
   </div>
 </section>
 

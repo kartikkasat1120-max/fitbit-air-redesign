@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fitbit Air redesign · Mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400;6..144,500&display=swap">
+<style>
+/* Mobile preview: the real responsive page at 390 × 844 inside a phone, for showing the mobile design on a laptop.
+   On an actual phone this page simply forwards to the site. */
+:root{--ink:#1f1f1f;--ink-2:#444746;--muted:#5e5e5e;--primary:#0b57d0;--font:"Google Sans Flex","Google Sans",Roboto,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:var(--font);color:var(--ink);background:radial-gradient(60% 60% at 50% 40%,#eef1fb,#fff 75%);display:grid;place-items:center;padding:32px}
+.wrap{display:grid;grid-template-columns:auto minmax(0,340px);gap:72px;align-items:center}
+.phone{width:414px;height:868px;border-radius:64px;background:#1f1f1f;padding:12px;box-shadow:0 40px 90px rgba(25,30,60,.25),inset 0 0 0 2px #3a3a3a;position:relative}
+.phone iframe{width:390px;height:844px;border:0;border-radius:52px;background:#fff;display:block}
+.phone::after{content:"";position:absolute;top:24px;left:50%;width:110px;height:30px;margin-left:-55px;border-radius:20px;background:#1f1f1f}
+.side{display:grid;gap:18px}
+.eyebrow{font-size:14px;font-weight:500;color:var(--ink-2)}
+h1{margin:0;font-size:40px;line-height:1.08;font-weight:500;letter-spacing:-0.02em}
+p{margin:0;font-size:17px;line-height:1.5;color:var(--ink-2)}
+.qr{width:176px;height:176px;background:#fff;border-radius:24px;padding:16px;box-shadow:0 12px 32px rgba(25,30,60,.12)}
+.qr img,.qr canvas{width:144px!important;height:144px!important}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+a.btn{height:44px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;font-size:15px;font-weight:500;text-decoration:none;border:1px solid #747775;color:var(--primary)}
+a.btn.fill{background:var(--primary);border-color:var(--primary);color:#fff}
+@media (max-height:900px){.phone{transform:scale(calc((100vh - 48px)/868));transform-origin:center}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="phone"><iframe src="./index.html" title="Google Fitbit Air redesign, mobile view (390 × 844)"></iframe></div>
+  <div class="side">
+    <span class="eyebrow">Google Fitbit Air · Redesign</span>
+    <h1>The mobile design, live.</h1>
+    <p>This is the same responsive page, shown at 390 × 844. Scroll inside the phone, or scan to open it on your own phone.</p>
+    <div class="qr" id="qr" aria-label="QR code that opens the redesign on a phone"></div>
+    <div class="links"><a class="btn fill" href="./index.html">Open the web version</a><a class="btn" href="./ar.html">Try it on in AR</a></div>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{ if(matchMedia('(pointer:coarse)').matches && innerWidth<700) location.replace('./index.html');
+  try{ new QRCode(document.getElementById('qr'),{text:new URL('./index.html',location.href).href,width:144,height:144,colorDark:'#1f1f1f',colorLight:'#ffffff'}); }catch(e){} }
+</script>
+</body>
+</html>

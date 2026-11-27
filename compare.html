@@ -18,7 +18,10 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px)}
 a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:8px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(clamp(24px,5vw,96px),env(safe-area-inset-left,0px));padding-right:max(clamp(24px,5vw,96px),env(safe-area-inset-right,0px))}
+.wrap{max-width:none;margin:0 auto;padding-left:max(var(--gl),env(safe-area-inset-left,0px));padding-right:max(var(--gl),env(safe-area-inset-right,0px))}
+.store .wrap,.subnav .wrap{padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+:root{--pad:clamp(24px,5vw,96px);--gl:calc(var(--pad) + 152px)}
+@media (max-width:900px){:root{--gl:var(--pad)}}
 h1,h2,h3{font-weight:500;margin:0;text-wrap:balance;letter-spacing:-0.01em}p{margin:0}
 .eyebrow{font-size:15px;font-weight:500;color:var(--ink-2)}
 .h-display{font-size:clamp(56px,7vw,104px);line-height:1.02;letter-spacing:-0.03em}
@@ -119,6 +122,119 @@ footer{padding-block:48px;background:var(--soft-2);font-size:12px;color:var(--mu
   .close .wrap{grid-template-columns:1fr}.subnav .price{display:none}
 }
 @media (max-width:640px){.subnav .name{display:none}.subnav nav a{padding:8px 10px}}
+
+/* ================= MOBILE (phones, up to 640 px) ================= */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:640px){
+  :root{--pad:16px;--gl:16px}
+  /* Product bar: the three pages as tabs + one Buy. The page heading names the product. */
+  .subnav .name{display:none}
+  .subnav nav{display:flex!important;gap:0}
+  .subnav nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;font-size:14px}
+  .subnav .btn{height:40px;padding:0 18px}
+}
+@media (max-width:640px){
+  /* The three products swipe side by side, starting on Air; a sliver of the next card says "there is more" */
+  .trio{display:flex;justify-self:stretch;min-width:0;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 56px;scroll-padding-inline:16px;scrollbar-width:none;margin-top:40px}
+  .trio::-webkit-scrollbar{display:none}
+  .trio::before{display:none}
+  .pc{flex:0 0 82%;scroll-snap-align:center;grid-template-rows:none;grid-row:auto;row-gap:10px;padding:24px 16px 28px;border-radius:28px;background:var(--soft-2,#f6f8fc);align-content:start}
+  .pc .vis{height:260px;margin-bottom:12px}
+  .pc h2{font-size:24px}
+  .pc p{font-size:16px}
+  .pc .acts .btn{height:44px}
+  .trio-dots{display:flex;justify-content:center;gap:6px;margin:-36px 0 40px}
+  .trio-dots i{width:6px;height:6px;border-radius:3px;background:#c4c7c5;transition:width .3s,background .3s}
+  .trio-dots i.on{width:18px;background:var(--ink,#1f1f1f)}
+  .ctl a,.ctl button,.toggle{min-height:44px}
+}
+.trio-dots{display:none}
+
+/* MOBILE v2: same frame as the Overview page (floating tab pill, buy bar fixed at the bottom, compact centred type) */
+@media (max-width:640px){
+  body{margin:0}
+  :root{--sp:56px}
+  .h-display{font-size:34px!important;line-height:1.1!important}
+  .h-section{font-size:28px!important;line-height:1.15!important;letter-spacing:-0.02em!important}
+  .lead{font-size:15px!important;line-height:1.5!important}
+  .eyebrow{font-size:13px!important}
+  .c-head{margin-bottom:32px!important;gap:10px}
+  .store .wrap{height:52px}
+  .subnav{top:calc(8px + env(safe-area-inset-top,0px));background:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none;margin-top:8px}
+  .subnav .wrap{height:auto!important;justify-content:center;padding:0!important}
+  .subnav .wrap > div:first-child{gap:0!important}
+  .subnav nav{pointer-events:auto;padding:4px;border-radius:999px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(25,30,60,.12),0 0 0 1px rgba(31,31,31,.05)}
+  .subnav nav a{min-height:38px!important;padding:0 15px!important;color:var(--ink)!important}
+  .subnav nav a.on{background:#d3e3fd!important;color:#0b57d0!important}
+  .subnav .buy{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:45;pointer-events:auto;display:flex!important;justify-content:space-between;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:24px;background:#fff;border:1px solid rgba(31,31,31,.06);box-shadow:0 20px 48px rgba(25,30,60,.16),0 6px 16px rgba(25,30,60,.08)}
+  .subnav .buy::before{content:"Google Fitbit Air";font-size:15px;font-weight:500;position:absolute;left:16px;top:10px}
+  .subnav .buy .price{display:block!important;text-align:left;margin-top:18px}
+  .subnav .buy .price b{font-size:12px;font-weight:400;color:var(--ink-2)}
+  .subnav .buy .price small{font-size:11px}
+  .subnav .buy .btn{height:44px!important;padding:0 24px!important;font-size:15px}
+  main{padding-bottom:96px}
+  footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:640px){
+  .g-row{gap:10px;padding-block:20px}
+  .g-row > span{font-size:15px}
+  .g-row b{font-size:18px}
+  .g-row small{font-size:13px;margin-top:2px}
+  .g-row > div::before{font-size:12px!important}
+  .cat summary{font-size:17px;padding:18px 0}
+  .cat .cnt{font-size:12px}
+  .row{font-size:14px;gap:8px}
+  .ctl{gap:16px}
+}
+
+/* MOBILE v3: all three products in view at once (no sideways carousel), and the glance table as three aligned columns */
+@media (max-width:640px){
+  .trio{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;gap:6px!important;overflow:visible!important;margin:28px 0 0!important;padding:0 0 40px!important;scroll-snap-type:none}
+  .trio-dots{display:none!important}
+  .pc{width:auto!important;flex:none!important;display:flex!important;flex-direction:column;align-items:center;gap:6px!important;padding:14px 6px 16px!important;border-radius:20px!important;background:var(--soft-2,#f6f8fc)}
+  .pc.air{background:#eef3fd;box-shadow:inset 0 0 0 1.5px #c2d3f2}
+  .pc .vis{height:120px!important;margin:0 0 6px!important}
+  .pc.air .vis img{height:118%!important}
+  .pc .tag{height:22px;padding:0 8px;font-size:10px;white-space:nowrap}
+  .pc h2{font-size:14px!important;line-height:1.25}
+  .pc p{font-size:11.5px!important;line-height:1.35;max-width:none}
+  .pc .pr{font-size:12px!important;min-height:0}
+  .pc .acts{flex-direction:column;align-items:stretch;gap:6px!important;width:100%;margin-top:auto!important;padding-top:4px}
+  .pc .acts .btn{height:34px!important;padding:0 8px!important;font-size:12.5px!important;width:100%}
+  /* At a glance: product names once at the top, then each row's three values line up under them */
+  .g-cols{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:sticky;top:64px;z-index:5;padding:10px 0;background:rgba(248,249,251,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12px;font-weight:500;color:var(--ink-2);text-align:left}
+  .g-cols > span:first-child{display:none}
+  .g-cols .air{color:var(--primary,#0b57d0)}
+  .g-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px 8px!important;padding-block:16px!important}
+  .g-row > span{grid-column:1/-1;font-size:13px!important;color:var(--muted)!important}
+  .g-row > div::before{display:none!important}
+  .g-row b{font-size:14px!important;line-height:1.3}
+  .g-row small{font-size:11.5px!important;line-height:1.35}
+}
+
+/* MOBILE pass 3: full comparison. Values the three share show once ("All three"); different values stay in three short columns. */
+@media (max-width:640px){
+  .full{padding-top:56px!important}
+  .full-top{gap:16px!important}
+  .stick{top:62px!important;background:rgba(255,255,255,.96)!important}
+  .stick .r{padding-block:6px!important}
+  .stick .p img{width:26px!important;height:26px!important}
+  .stick .p{font-size:11.5px!important;gap:2px!important}
+  .cat summary{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;font-size:16px!important;padding:16px 0!important}
+  .cat summary > span{display:grid;gap:2px}
+  .cat .cnt{margin-left:0!important;font-size:12px!important}
+  .row{font-size:13px!important;gap:8px!important;padding:10px 0!important}
+  .row > span{display:none!important}
+  .row .ck{width:14px!important;height:14px!important;margin-top:2px!important}
+  .row > div{gap:6px!important}
+  .row.same > div{display:none!important}
+  .row.same > span{display:flex!important;grid-column:1/-1;gap:6px;align-items:baseline;font-weight:400!important;color:var(--ink)!important}
+  .row.same > span::before{content:"All three";flex:none;font-size:11px;font-weight:500;color:#137333;background:#e6f4ea;border-radius:999px;padding:2px 8px}
+  .close .vis img{max-width:220px!important;height:auto!important;margin-inline:auto;display:block}
+  .close .vis{min-height:0!important;height:auto!important}
+  .close .txt{justify-items:center!important;text-align:center}
+  .close .acts{justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -180,6 +296,15 @@ footer{padding-block:48px;background:var(--soft-2);font-size:12px;color:var(--mu
   document.getElementById('diff').addEventListener('change',e=>document.querySelectorAll('.rows').forEach(r=>r.classList.toggle('diff',e.target.checked)));
   const ex=document.getElementById('expand'); ex.addEventListener('click',()=>{ const all=[...document.querySelectorAll('.cat')]; const open=!all.every(d=>d.open); all.forEach(d=>d.open=open); ex.textContent=open?'Collapse all':'Expand all'; });
 })();
+</script>
+
+<script>
+// Phones: open the product row on Air and keep the dots in step with the swipe.
+(()=>{ const t=document.querySelector('.trio'); if(!t) return; const cards=[...t.querySelectorAll('.pc')];
+  const d=document.createElement('div'); d.className='trio-dots'; d.setAttribute('aria-hidden','true'); d.innerHTML=cards.map(()=>'<i></i>').join(''); t.after(d);
+  const dots=[...d.children]; const mark=()=>{ const c=t.scrollLeft+t.clientWidth/2; let k=0,b=1e9; cards.forEach((x,i)=>{ const m=Math.abs(x.offsetLeft+x.offsetWidth/2-c); if(m<b){b=m;k=i;} }); dots.forEach((x,i)=>x.classList.toggle('on',i===k)); };
+  const air=t.querySelector('.pc.air'); if(air&&t.scrollWidth>t.clientWidth) t.scrollLeft=air.offsetLeft-(t.clientWidth-air.offsetWidth)/2;
+  t.addEventListener('scroll',mark,{passive:true}); mark(); })();
 </script>
 </body>
 </html>
