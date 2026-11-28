@@ -1152,7 +1152,7 @@ html.demo .review{display:grid}
   .night-grid{gap:clamp(32px,4vw,80px);grid-template-columns:auto minmax(0,1fr)}
   .night-vis{place-items:center start}
   .night-vis{min-height:0}
-  .scn-stage{width:min(calc(min(40vh,460px)*4/3),52vw);max-width:none}
+  .scn-stage{width:min(calc(min(46vh,540px)*4/3),54vw);max-width:none}
   .scn-photo{aspect-ratio:4/3}
   .night-copy{gap:clamp(4px,1vh,12px)}
   .scn-lead{font-size:clamp(15px,1.9vh,17px)}
@@ -1171,6 +1171,10 @@ html.demo .review{display:grid}
   .flow li{grid-template-columns:22px 1fr;align-items:start;gap:10px;font-size:clamp(14px,1.05vw,16px);line-height:1.4}
   .flow li svg,.flow li .gi{width:22px;height:22px}
 }
+
+/* Breathing room between the three steps and the Night / Workout / Your day tabs */
+.steps3{margin-bottom:clamp(64px,10vh,112px)}
+@media (max-width:900px){ .steps3{margin-bottom:40px} }
 </style>
 
 <div class="bf-banner" id="bfBanner" hidden>The wait is over. Black Friday deals have officially dropped.<a href="#">Shop now</a></div>
@@ -1312,7 +1316,7 @@ html.demo .review{display:grid}
             <img src="assets/scn-workout.webp" alt="A man resting on stadium steps after a workout, checking the Google Health app, wearing Google Fitbit Air" loading="lazy">
             <img src="assets/scn-day.webp" alt="A woman in her kitchen checking her phone, wearing Google Fitbit Air" loading="lazy">
           </div>
-          <span class="scn-chip"><i aria-hidden="true"></i><span id="scnChip">Tracking sleep</span></span>
+          
         </div>
       </div>
       <div class="night-copy" aria-live="polite">
@@ -1769,7 +1773,7 @@ html.demo .review{display:grid}
   function showScene(i){ sc=i; const c=SC[i];
     tabs.forEach((t,k)=>{ t.setAttribute('aria-selected',k===i); t.tabIndex=k===i?0:-1; t.style.setProperty('--p',0); });
     photos.forEach((ph,k)=>ph.classList.toggle('on',k===i));
-    $('#scnEye').textContent=c.eye; $('#scnLead').textContent=c.lead; $('#scnChip').textContent=c.chip;
+    $('#scnEye').textContent=c.eye; $('#scnLead').textContent=c.lead; 
     const pth=$('#trPath'); pth.setAttribute('d',c.d); pth.setAttribute('stroke',c.col); $('#trSvg').setAttribute('aria-label',c.aria);
     c.lab.forEach((l,k)=>$('#trL'+k).textContent=l);
     $('#result').innerHTML=c.res.map(r=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('');
