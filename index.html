@@ -1142,6 +1142,9 @@ html.demo .review{display:grid}
 /* Moments follows the Try-on directly: a smaller gap between them */
 .look + .moments{padding-top:calc(var(--sp)*.25)}
 .look:has(+ .moments){padding-bottom:calc(var(--sp)*.6)}
+
+/* How it works: one line under the scene label that changes with Night / Workout / Your day */
+.scn-lead{margin:2px 0 0;font-size:clamp(16px,1.15vw,18px);line-height:1.45;color:var(--ink-2);max-width:34ch}
 </style>
 
 <div class="bf-banner" id="bfBanner" hidden>The wait is over. Black Friday deals have officially dropped.<a href="#">Shop now</a></div>
@@ -1264,8 +1267,8 @@ html.demo .review{display:grid}
   <div class="wrap">
     <div class="proof-head night-head">
       <span class="eyebrow">How it works</span>
-      <h2 id="nightH" class="h-section">Nothing on your wrist.<br>Everything you need by morning.</h2>
-      <p class="lead">Wear it to bed. When you wake, your Sleep Score, heart rate and Readiness are waiting in the Google Health app.</p>
+      <h2 id="nightH" class="h-section">Light on your wrist.<br>Working day and night.</h2>
+      <p class="lead">Asleep, mid-workout or on a busy day, it keeps track. Open the Google Health app to see what it found.</p>
     </div>
     <ol class="steps3" aria-label="How it works in three steps">
       <li><span class="st-n" aria-hidden="true">1</span><b>Put it on.</b><span>Light enough to keep on all day and all night.</span></li>
@@ -1288,6 +1291,7 @@ html.demo .review{display:grid}
       </div>
       <div class="night-copy" aria-live="polite">
         <span class="eyebrow" id="scnEye">A night with Air</span>
+        <p class="scn-lead" id="scnLead">Wear it to bed. Wake up to your Sleep Score and Readiness.</p>
         <div class="clock" id="clock">10:00 PM</div>
         <p class="night-state" id="nightState">On your wrist. Nothing to look at.</p>
         <div class="trace">
@@ -1720,17 +1724,17 @@ html.demo .review{display:grid}
   function fmt(base,m){const t=(base+m)%(24*60); let h=Math.floor(t/60), mi=t%60; const ap=h>=12?'PM':'AM'; h=h%12||12; return h+':'+String(mi).padStart(2,'0')+' '+ap;}
   const SPARK='<img src="assets/gemini-spark.webp" alt="">', PREM='<span class="prem" style="font-weight:500">Premium</span>';
   const SC=[
-    {eye:'A night with Air',chip:'Tracking sleep',band:'band-obsidian',dur:6500,clock:p=>fmt(22*60,Math.floor(p*540)),aria:'Sleep stages forming through the night',
+    {eye:'A night with Air',lead:'Wear it to bed. Wake up to your Sleep Score and Readiness.',chip:'Tracking sleep',band:'band-obsidian',dur:6500,clock:p=>fmt(22*60,Math.floor(p*540)),aria:'Sleep stages forming through the night',
      st:['On your wrist. Nothing to look at.','Tracking quietly. No screen, no glow.','Good morning. Your night is in the app.'],
      d:$('#trPath').getAttribute('d'),col:'#2e7d74',lab:['10 PM','2 AM','7 AM'],
      res:[['82','Sleep Score · Good'],['7h 54m','asleep'],['89','Readiness']],
      coach:SPARK+'<span>'+PREM+' · Your coach turns the night into a plan for today.</span>'},
-    {eye:'A workout with Air',chip:'Heart rate, 24/7',band:'band-obsidian',dur:6000,clock:p=>p<.18?'Warm-up':p<.72?'In the zone':p<.999?'Cool-down':'Done',aria:'Heart rate rising and settling through a workout',
+    {eye:'A workout with Air',lead:'Just move. Your heart rate and Cardio Load are tracked for you.',chip:'Heart rate, 24/7',band:'band-obsidian',dur:6000,clock:p=>p<.18?'Warm‑up':p<.72?'In the zone':p<.999?'Cool‑down':'Done',aria:'Heart rate rising and settling through a workout',
      st:['Start moving. Air is already counting.','Heart rate tracked from your wrist.','Your workout is in the app.'],
      d:'M0 92 C30 91 48 82 66 70 S104 42 132 34 S182 22 214 20 S264 22 292 28 S334 50 356 66 S396 86 420 88',col:'#1a73e8',lab:['Start','Peak','Finish'],
      res:[['33','Cardio Load · outdoor cycle'],['2,075','cal burned today']],
      coach:SPARK+'<span>'+PREM+' · Your coach sets what’s next: Morning pace training, 25 min · 4.5 km.</span>'},
-    {eye:'A day with Air',chip:'Synced from your wrist',band:'band-obsidian',dur:6000,clock:p=>fmt(7*60,Math.floor(p*840)),aria:'Steps adding up through the day',
+    {eye:'A day with Air',lead:'Go about your day. Your steps add up on their own.',chip:'Synced from your wrist',band:'band-obsidian',dur:6000,clock:p=>fmt(7*60,Math.floor(p*840)),aria:'Steps adding up through the day',
      st:['Out the door. Air is on, quietly.','Steps add up in the background.','Evening. Your day is in the app.'],
      d:'M0 94 C40 93 62 88 92 82 S142 72 172 64 S222 54 252 46 S302 32 332 27 S392 16 420 12',col:'#0b8043',lab:['Morning','Afternoon','Evening'],
      res:[['8,532','steps'],['58%','weekly cardio · 222 of 384'],['89','Readiness']],
@@ -1739,7 +1743,7 @@ html.demo .review{display:grid}
   function showScene(i){ sc=i; const c=SC[i];
     tabs.forEach((t,k)=>{ t.setAttribute('aria-selected',k===i); t.tabIndex=k===i?0:-1; t.style.setProperty('--p',0); });
     photos.forEach((ph,k)=>ph.classList.toggle('on',k===i));
-    $('#scnEye').textContent=c.eye; $('#scnChip').textContent=c.chip;
+    $('#scnEye').textContent=c.eye; $('#scnLead').textContent=c.lead; $('#scnChip').textContent=c.chip;
     const pth=$('#trPath'); pth.setAttribute('d',c.d); pth.setAttribute('stroke',c.col); $('#trSvg').setAttribute('aria-label',c.aria);
     c.lab.forEach((l,k)=>$('#trL'+k).textContent=l);
     $('#result').innerHTML=c.res.map(r=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('');
