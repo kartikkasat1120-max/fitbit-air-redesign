@@ -1096,6 +1096,41 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
   .result{flex-wrap:wrap;row-gap:10px}
   .replay{justify-self:center}
 }
+
+/* Hero app card, landscape: words on the left, one live graph on the right. Every slide has the same height; the graph draws each time its slide comes in. */
+.app-card{width:clamp(340px,28vw,430px)}
+.ac-slides{height:clamp(104px,8.2vw,124px)}
+.ac-slide{grid-template-columns:minmax(0,1fr) clamp(108px,9.5vw,148px);column-gap:clamp(14px,1.4vw,22px);align-items:center;height:100%}
+.ac-txt{display:grid;gap:4px;align-content:center;min-width:0}
+.ac-txt .ac-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-card .ac-txt .ac-top{white-space:nowrap;font-size:clamp(12px,.95vw,14px)}
+.app-card .ac-txt b{font-size:clamp(40px,3.6vw,56px);margin-top:2px}
+.ac-vis{height:100%;display:flex;align-items:center;justify-content:center}
+.ac-hyp{align-items:flex-end;gap:4px;padding-block:14px}
+.ac-hyp i{flex:1;height:calc(var(--h)*100%);border-radius:3px;background:#a8c7fa;transform-origin:bottom}
+.ac-hyp i.dp{background:#0b57d0}
+.ac-slide.on .ac-hyp i{animation:acGrow .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d)*60ms + .15s)}
+@keyframes acGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ac-gauge{width:clamp(72px,6vw,92px);height:auto}
+.ac-arc{stroke-dasharray:100;stroke-dashoffset:11}
+.ac-slide.on .ac-arc{animation:acArc 1.2s cubic-bezier(.2,.7,.2,1) .15s both}
+@keyframes acArc{from{stroke-dashoffset:100}to{stroke-dashoffset:11}}
+.ac-trend{flex-direction:column;align-items:stretch;gap:6px}
+.ac-trend svg{width:100%;height:58%}
+.ac-line{fill:none;stroke:#1a73e8;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:100;stroke-dashoffset:0}
+.ac-slide.on .ac-line{animation:acLine 1.3s ease-out .15s both}
+@keyframes acLine{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.ac-prog{flex-direction:column;align-items:stretch;gap:8px}
+.ac-prog small{font-size:clamp(12px,.9vw,13px);color:var(--muted)}
+.ac-prog small b{font-size:inherit!important;font-weight:500;color:var(--ink);margin:0!important;letter-spacing:0}
+.ac-prog .trk{height:10px;border-radius:5px;background:#e8f0fe;overflow:hidden}
+.ac-prog .trk i{display:block;height:100%;width:58%;border-radius:5px;background:#0b57d0}
+.ac-slide.on .ac-prog .trk i{animation:acFill 1.2s cubic-bezier(.2,.7,.2,1) .15s both}
+@keyframes acFill{from{width:0}to{width:58%}}
+.hero.t-pk .ac-arc,.hero.t-pk .ac-line{stroke:#a8c7fa}.hero.t-pk .ac-gauge circle:first-child{stroke:rgba(255,255,255,.18)}
+.hero.t-pk .ac-prog .trk{background:rgba(255,255,255,.18)}.hero.t-pk .ac-prog .trk i,.hero.t-pk .ac-hyp i.dp{background:#a8c7fa}.hero.t-pk .ac-hyp i{background:rgba(168,199,250,.45)}.hero.t-pk .ac-prog small b{color:inherit}
+@media (min-width:641px) and (max-width:900px){.app-card{width:280px}.ac-slides{height:96px}.ac-slide{grid-template-columns:minmax(0,1fr) 92px}.app-card .ac-txt b{font-size:36px}}
+@media (max-width:640px){.ac-txt{display:contents}.ac-vis{display:none!important}.ac-slides{height:auto!important}.ac-slide{height:auto!important}}
 </style>
 
 <div class="bf-banner" id="bfBanner" hidden>The wait is over. Black Friday deals have officially dropped.<a href="#">Shop now</a></div>
@@ -1173,27 +1208,20 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
       <div class="app-card" role="group" aria-label="In the Google Health app: Sleep Score 82, Readiness 89, heart rate variability 52 ms, 8,532 steps">
         <div class="ac-slides">
           <div class="ac-slide on" data-l="Sleep">
-            <span class="ac-top"><img src="assets/heart.webp" alt="">Google Health · Sleep</span>
-            <b>82</b>
-            <span class="ac-sub">Sleep Score · Good · 7h 54m</span>
-            <span class="ac-bar" aria-hidden="true"><i style="flex:3;background:#a8c7fa"></i><i style="flex:2;background:#0b57d0"></i><i style="flex:4;background:#a8c7fa"></i><i style="flex:1.5;background:#4285f4"></i><i style="flex:2.5;background:#a8c7fa"></i></span>
+            <div class="ac-txt"><span class="ac-top"><img src="assets/heart.webp" alt="">Google Health · Sleep</span><b><span class="cv" data-v="82">82</span></b><span class="ac-sub">Good · 7h 54m asleep</span></div>
+            <span class="ac-vis ac-hyp" aria-hidden="true"><i style="--h:0.45;--d:0"></i><i style="--h:0.7;--d:1"></i><i style="--h:1;--d:2" class="dp"></i><i style="--h:0.55;--d:3"></i><i style="--h:0.8;--d:4" class="dp"></i><i style="--h:0.4;--d:5"></i><i style="--h:0.9;--d:6" class="dp"></i><i style="--h:0.6;--d:7"></i><i style="--h:0.35;--d:8"></i><i style="--h:0.5;--d:9"></i></span>
           </div>
           <div class="ac-slide" data-l="Readiness" aria-hidden="true">
-            <span class="ac-top"><img src="assets/heart.webp" alt="">Google Health · Readiness</span>
-            <span class="ac-row"><b>89</b><svg class="ac-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#e8f0fe" stroke-width="6"/><circle cx="24" cy="24" r="20" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="89 100" transform="rotate(-90 24 24)"/></svg></span>
-            <span class="ac-sub">Daily Readiness score</span>
+            <div class="ac-txt"><span class="ac-top"><img src="assets/heart.webp" alt="">Google Health · Readiness</span><b><span class="cv" data-v="89">89</span></b><span class="ac-sub">Daily Readiness score</span></div>
+            <span class="ac-vis" aria-hidden="true"><svg class="ac-gauge" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#e8f0fe" stroke-width="6"/><circle class="ac-arc" cx="24" cy="24" r="19" fill="none" stroke="#0b57d0" stroke-width="6" stroke-linecap="round" pathLength="100" transform="rotate(-90 24 24)"/></svg></span>
           </div>
           <div class="ac-slide" data-l="HRV" aria-hidden="true">
-            <span class="ac-top"><img src="assets/heart.webp" alt="">Google Health · Heart</span>
-            <b>52<small> ms</small></b>
-            <span class="ac-sub">Heart rate variability</span>
-            <svg class="ac-spark" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 L25 28 L50 31 L75 24 L100 26 L125 18 L150 20 L175 12 L200 14"/></svg>
-            <span class="ac-months" aria-hidden="true"><span>Feb</span><span>Mar</span><span>Apr</span></span>
+            <div class="ac-txt"><span class="ac-top"><img src="assets/heart.webp" alt="">Google Health · Heart</span><b><span class="cv" data-v="52">52</span><small> ms</small></b><span class="ac-sub">Heart rate variability</span></div>
+            <span class="ac-vis ac-trend" aria-hidden="true"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="ac-line" pathLength="100" d="M4 48 L30 45 L56 50 L82 38 L108 41 L134 28 L160 31 L196 14"/></svg><span class="ac-months"><span>Feb</span><span>Mar</span><span>Apr</span></span></span>
           </div>
           <div class="ac-slide" data-l="Steps" aria-hidden="true">
-            <span class="ac-top"><img src="assets/heart.webp" alt="">Google Health · Activity</span>
-            <span class="ac-row"><b>8,532</b><svg class="ac-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg></span>
-            <span class="ac-sub">Steps</span>
+            <div class="ac-txt"><span class="ac-top"><img src="assets/heart.webp" alt="">Google Health · Activity</span><b><span class="cv" data-v="8532">8,532</span></b><span class="ac-sub">Steps today</span></div>
+            <span class="ac-vis ac-prog" aria-hidden="true"><small>Weekly cardio</small><span class="trk"><i></i></span><small><b>58%</b> · 222 of 384</small></span>
           </div>
         </div>
         <span class="ac-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
@@ -1943,7 +1971,8 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
 
   // Hero app card: cycle Sleep → Readiness → Heart → Activity every 4.5 s while the hero is on screen.
   (()=>{ const sl=$$('.ac-slide'), dots=$$('.ac-dots i'); if(!sl.length) return; let k=0, t=null;
-    const show=n=>{ sl.forEach((x,i)=>{ x.classList.toggle('on',i===n); x.setAttribute('aria-hidden',i===n?'false':'true'); }); dots.forEach((d,i)=>d.classList.toggle('on',i===n)); };
+    const count=el=>{ if(!el) return; const v=+el.dataset.v, f=x=>Math.round(x).toLocaleString('en-US'); if(reduce){ el.textContent=f(v); return; } const t0=performance.now(), D=900; (function step(t){ const p=Math.min(1,(t-t0)/D), e=1-Math.pow(1-p,3); el.textContent=f(v*e); if(p<1) requestAnimationFrame(step); })(t0); };
+    const show=n=>{ sl.forEach((x,i)=>{ x.classList.toggle('on',i===n); x.setAttribute('aria-hidden',i===n?'false':'true'); }); dots.forEach((d,i)=>d.classList.toggle('on',i===n)); count(sl[n].querySelector('.cv')); };
     const start=()=>{ if(!t&&!reduce) t=setInterval(()=>{ k=(k+1)%sl.length; show(k); },4500); }, stop=()=>{ clearInterval(t); t=null; };
     new IntersectionObserver(([e])=>{ e.isIntersecting?start():stop(); }).observe(document.querySelector('.app-card')); })();
 
