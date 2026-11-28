@@ -1047,7 +1047,7 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
   .g-close{margin-top:20px}
 
   /* Find your fit: the small edition cards repeat the Special editions section right after, so they go */
-  .ed-row{display:none!important}
+  .ed-row:not(.acc-row){display:none!important}
   .fit-verdict{margin-bottom:0!important}
 
   /* Special editions: stacked cards */
@@ -1175,6 +1175,29 @@ html.demo .review{display:grid}
 /* Breathing room between the three steps and the Night / Workout / Your day tabs */
 .steps3{margin-bottom:clamp(64px,10vh,112px)}
 @media (max-width:900px){ .steps3{margin-bottom:40px} }
+
+/* Find your fit: accessory bands, same card pattern as the editions row. Swatches swap Google's band image. */
+.acc img{border-radius:14px;aspect-ratio:1;object-fit:cover}
+.acc{position:relative;transition:box-shadow .3s}
+.acc.sug{box-shadow:inset 0 0 0 2px #0b57d0}
+.acc-tag{position:absolute;top:-11px;left:18px}
+.acc-tag{font-size:12px;font-weight:500;color:#0b57d0;background:#d3e3fd;border-radius:999px;padding:2px 8px;line-height:1.5}
+.acc p{margin-bottom:6px}
+.asws{display:flex;gap:6px}
+.asw{width:22px;height:22px;border-radius:50%;padding:0;cursor:pointer;background:var(--sw);border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);outline-offset:2px}
+.asw.on{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),0 0 0 2px #fff,0 0 0 4px #0b57d0}
+.acc-c{font-size:13px;color:var(--ink-2)}
+.fit-vis img.is-photo{border-radius:32px;filter:none;width:min(clamp(360px,26vw,500px),80%)}
+@media (max-width:900px){ .acc-row{order:4} .fit-vis img.is-photo{width:min(300px,70%)} }
+
+/* The two choice rows sit side by side under the quiz on desktop, stacked on mobile */
+.fit-more{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,56px);margin-top:clamp(40px,5vh,64px)}
+.fit-more .ed-row{align-content:start}
+.acc-m{font-size:clamp(12px,.8vw,14px);color:var(--muted)}
+@media (max-width:900px){ .fit-more{grid-template-columns:1fr;gap:28px;margin-top:8px} .acc-row .ed-cards{grid-template-columns:1fr} .acc-row .edc{width:auto} .acc-row{padding-top:24px} }
+
+.acc-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.acc-h .quiet{font-size:clamp(14px,.95vw,16px);font-weight:500;color:var(--primary);text-decoration:none}
 </style>
 
 <div class="bf-banner" id="bfBanner" hidden>The wait is over. Black Friday deals have officially dropped.<a href="#">Shop now</a></div>
@@ -1543,12 +1566,21 @@ html.demo .review{display:grid}
       <div class="q"><span>Wrist size</span><div class="opts" data-q="wrist">
         <button class="pill" aria-pressed="false" data-v="s">130–165 mm</button><button class="pill" aria-pressed="false" data-v="m">165–175 mm</button><button class="pill" aria-pressed="false" data-v="l">175–210 mm</button><button class="pill" aria-pressed="true" data-v="x">Not sure</button></div></div>
       <div class="fit-verdict" id="fitVerdict"></div>
-      <div class="ed-row">
-        <span class="clabel">Special editions</span>
-        <div class="ed-cards">
-          <div class="edc"><img src="assets/loop-pokemon.webp" alt="Pokémon Sleep Special Edition band"><div><b>Pokémon Sleep</b><span class="pr">$129.99</span><p>Sleepy Blue band. Pairs with the Pokémon Sleep app. <span class="note">Intended for ages 13+.</span></p><button class="btn btn-out btn-sm js-ed" data-ed="pokemon">Choose</button></div></div>
-          <div class="edc"><img src="assets/loop-curry.webp" alt="Stephen Curry Special Edition band"><div><b>Stephen Curry</b><span class="pr">$129.99</span><p>Rye band, Pyrite buckle. Sweatproof and moisture-wicking.</p><button class="btn btn-out btn-sm js-ed" data-ed="curry">Choose</button></div></div>
-        </div>
+    </div>
+  </div>
+  <div class="wrap fit-more">
+      <div class="ed-row acc-row">
+      <div class="acc-h"><span class="clabel">Accessory bands · sold separately</span><a class="quiet" href="https://store.google.com/us/collection/accessories_wall?hl=en-US" target="_blank" rel="noopener">Shop bands →</a></div>
+      <div class="ed-cards">
+        <div class="edc acc" data-t="active"><img src="assets/acc-active-obsidian.webp" alt="Active band in Obsidian"><div><b>Active <span class="acc-tag" hidden>Suggested</span></b><p>Sweatproof, wetproof, workout ready.<br><span class="acc-m">Silicone · Small or Large</span></p><div class="asws" role="group" aria-label="Active band colors"><button class="asw on" style="--sw:#202124" data-t="active" data-c="obsidian" aria-label="Obsidian" aria-pressed="true"></button><button class="asw" style="--sw:#9fb6f2" data-t="active" data-c="lavender" aria-label="Lavender" aria-pressed="false"></button><button class="asw" style="--sw:#e3ebea" data-t="active" data-c="fog" aria-label="Fog" aria-pressed="false"></button><button class="asw" style="--sw:#f0716b" data-t="active" data-c="berry" aria-label="Berry" aria-pressed="false"></button></div><span class="acc-c">Obsidian</span></div></div>
+        <div class="edc acc" data-t="elevated"><img src="assets/acc-elevated-obsidian.webp" alt="Elevated Modern band in Obsidian"><div><b>Elevated Modern <span class="acc-tag" hidden>Suggested</span></b><p>Tracking you can take out on the town.</p><div class="asws" role="group" aria-label="Elevated Modern band colors"><button class="asw on" style="--sw:#202124" data-t="elevated" data-c="obsidian" aria-label="Obsidian" aria-pressed="true"></button><button class="asw" style="--sw:#9FA5B7" data-t="elevated" data-c="moonstone" aria-label="Moonstone" aria-pressed="false"></button><button class="asw" style="--sw:#F3EEEA" data-t="elevated" data-c="porcelain" aria-label="Porcelain" aria-pressed="false"></button></div><span class="acc-c">Obsidian</span></div></div>
+      </div>
+    </div>
+    <div class="ed-row">
+      <span class="clabel">Special editions</span>
+      <div class="ed-cards">
+        <div class="edc"><img src="assets/loop-pokemon.webp" alt="Pokémon Sleep Special Edition band"><div><b>Pokémon Sleep</b><span class="pr">$129.99</span><p>Sleepy Blue band. Pairs with the Pokémon Sleep app. <span class="note">Intended for ages 13+.</span></p><button class="btn btn-out btn-sm js-ed" data-ed="pokemon">Choose</button></div></div>
+        <div class="edc"><img src="assets/loop-curry.webp" alt="Stephen Curry Special Edition band"><div><b>Stephen Curry</b><span class="pr">$129.99</span><p>Rye band, Pyrite buckle. Sweatproof and moisture-wicking.</p><button class="btn btn-out btn-sm js-ed" data-ed="curry">Choose</button></div></div>
       </div>
     </div>
   </div>
@@ -1905,10 +1937,18 @@ html.demo .review{display:grid}
       size={s:'Silicone · Small fits 130–175 mm',m:'Silicone · Small or Large both fit',l:'Silicone · Large fits 165–210 mm',x:'Silicone · Small 130–175 mm or Large 165–210 mm'}[fit.wrist]; }
     else if(fit.wear==='evenings'){ band='Elevated Modern band'; image='obsidian'; size='Tracking you can take out on the town · sizes on the Buy page'; }
     else { band=state.ed==='classic'?'Classic band':ED_NAME[state.ed]+' band'; size=state.ed==='pokemon'?'One size · fits wrists 130–190 mm':'One size · fits wrists 130–210 mm'; }
-    $('#fitBand').textContent=band; $('#fitSize').textContent=size; $('#fitImg').src=img(image);
+    const acc=fit.wear==='workouts'?'active':fit.wear==='evenings'?'elevated':null;
+    $('#fitBand').textContent=band; $('#fitSize').textContent=size;
+    const fi=$('#fitImg'); fi.classList.toggle('is-photo',!!acc); fi.src=acc?$('.acc[data-t="'+acc+'"] img').getAttribute('src'):img(image);
+    $$('.acc').forEach(c=>{ const on=c.dataset.t===acc; c.querySelector('.acc-tag').hidden=!on; c.classList.toggle('sug',on); });
     const g=GOALS[fit.goal];
     $('#fitVerdict').innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-fill" href="#overview">Choose this setup</a><a class="btn btn-out" href="#plans">Compare plans</a></div>`;
   }
+  // Accessory band swatches: swap the card image (and the quiz image when that band is suggested)
+  $$('.asw').forEach(b=>b.addEventListener('click',()=>{ const card=b.closest('.acc'), n=b.getAttribute('aria-label');
+    card.querySelectorAll('.asw').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b); });
+    const src='assets/acc-'+b.dataset.t+'-'+b.dataset.c+'.webp', im=card.querySelector('img'); im.src=src; im.alt=card.querySelector('b').firstChild.textContent.trim()+' band in '+n;
+    card.querySelector('.acc-c').textContent=n; if(!card.querySelector('.acc-tag').hidden) $('#fitImg').src=src; }));
   $$('.fit .opts').forEach(g=>g.addEventListener('click',e=>{ const b=e.target.closest('.pill'); if(!b) return; g.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',x===b)); fit[g.dataset.q]=b.dataset.v; renderFit(); }));
 
   // Plans
