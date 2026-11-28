@@ -1145,6 +1145,32 @@ html.demo .review{display:grid}
 
 /* How it works: one line under the scene label that changes with Night / Workout / Your day */
 .scn-lead{margin:2px 0 0;font-size:clamp(16px,1.15vw,18px);line-height:1.45;color:var(--ink-2);max-width:34ch}
+
+/* How it works, desktop: tabs, demo and the two lists fit one screen. Sizes follow the window height. */
+@media (min-width:901px){
+  .scn-tabs{margin-bottom:clamp(14px,2.4vh,24px)}
+  .night-grid{gap:clamp(32px,4vw,80px);grid-template-columns:auto minmax(0,1fr)}
+  .night-vis{place-items:center start}
+  .night-vis{min-height:0}
+  .scn-stage{width:min(calc(min(40vh,460px)*4/3),52vw);max-width:none}
+  .scn-photo{aspect-ratio:4/3}
+  .night-copy{gap:clamp(4px,1vh,12px)}
+  .scn-lead{font-size:clamp(15px,1.9vh,17px)}
+  .clock{font-size:clamp(36px,6.2vh,64px);white-space:nowrap}
+  .night-state{font-size:clamp(15px,2vh,18px);min-height:0}
+  .trace svg{max-height:9vh}
+  .result{gap:clamp(20px,2.4vw,36px)}
+  .result b{font-size:clamp(24px,3.6vh,34px)}
+  .coachline{font-size:14px}
+  .flow{margin-top:clamp(14px,2.2vh,26px)}
+  .fcol{padding-top:clamp(12px,2vh,20px)}
+  .fhead{margin-bottom:clamp(8px,1.4vh,14px)}
+  .fhead img{width:32px;height:32px}
+  .fhead h3{font-size:clamp(19px,1.5vw,24px)}
+  .flow ul{row-gap:clamp(8px,1.6vh,14px)}
+  .flow li{grid-template-columns:22px 1fr;align-items:start;gap:10px;font-size:clamp(14px,1.05vw,16px);line-height:1.4}
+  .flow li svg,.flow li .gi{width:22px;height:22px}
+}
 </style>
 
 <div class="bf-banner" id="bfBanner" hidden>The wait is over. Black Friday deals have officially dropped.<a href="#">Shop now</a></div>
