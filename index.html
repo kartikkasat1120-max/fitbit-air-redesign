@@ -1133,6 +1133,11 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
 .hero.t-pk .ac-prog .trk{background:rgba(255,255,255,.18)}.hero.t-pk .ac-prog .trk i,.hero.t-pk .ac-hyp i.dp{background:#a8c7fa}.hero.t-pk .ac-hyp i{background:rgba(168,199,250,.45)}.hero.t-pk .ac-prog small b{color:inherit}
 @media (min-width:641px) and (max-width:900px){.app-card{width:280px}.ac-slides{height:96px}.ac-slide{grid-template-columns:minmax(0,1fr) 92px}.app-card .ac-txt b{font-size:36px}}
 @media (max-width:640px){.ac-txt{display:contents}.ac-vis{display:none!important}.ac-slides{height:auto!important}.ac-slide{height:auto!important}}
+
+/* Cleanup: one AR button per screen size; the offer preview is a presenting tool, shown only with ?demo */
+@media (max-width:640px){ #trAR{display:none} }
+.review{display:none}
+html.demo .review{display:grid}
 </style>
 
 <div class="bf-banner" id="bfBanner" hidden>The wait is over. Black Friday deals have officially dropped.<a href="#">Shop now</a></div>
@@ -1328,7 +1333,6 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
     <p class="lead">Designed to sit silently on your wrist, taking it all in without disrupting your flow – or your style.</p>
   </div>
   <div class="pstage" id="pstage">
-    <div class="pticker" aria-hidden="true"><div class="ptrack" id="ptrack"><span>12 g</span><span>7 days</span><span>5 min</span><span>50 m</span><span>No screen</span><span>12 g</span><span>7 days</span><span>5 min</span><span>50 m</span><span>No screen</span></div></div>
     <div class="pglow" aria-hidden="true"></div>
     <div class="pband" id="pband" role="img" aria-label="Google Fitbit Air, shown in its six colours"><img class="on" src="assets/loop-obsidian.webp" alt=""><img src="assets/loop-lavender.webp" alt=""><img src="assets/loop-fog.webp" alt=""><img src="assets/loop-berry.webp" alt=""><img src="assets/loop-pokemon.webp" alt=""><img src="assets/loop-curry.webp" alt=""></div>
   </div>
@@ -1341,7 +1345,6 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
       <div class="pf"><b class="w">Android + iPhone</b><span>Android 11.0+ · iOS 16.4+</span></div>
       <div class="pf"><b class="w">No screen</b><span>Everything in the Google Health app.</span></div>
     </div>
-    <p class="batt-line">Up to a week on a charge. Five minutes gives you a day.</p>
   </div>
 </section>
 
@@ -1414,10 +1417,6 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
   </div>
   <div class="wrap g-sum">
     <p class="g-cap" id="gCap">From your wrist to the Google Health app. Sleep, heart, activity and AFib checks, all included.</p>
-    <div class="g-close">
-      <span class="okpill">✓ No subscription needed</span>
-      <p class="small g-opt">Coaching is optional with Google Health Premium: 3 months on us, then $9.99/mo. Cancel anytime.</p>
-    </div>
   </div>
 </section>
 
@@ -1442,7 +1441,6 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
     </div>
     <div class="coach-right" id="coachRight">
       <div class="chat" id="chat" aria-live="polite"></div>
-      <span class="note">3 months on us, then $9.99/mo. Cancel anytime.</span>
     </div>
   </div>
 </section>
@@ -1621,7 +1619,8 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
+<script>if(/[?&]demo\b/.test(location.search)) document.documentElement.classList.add("demo");
+
 (function(){
   const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
