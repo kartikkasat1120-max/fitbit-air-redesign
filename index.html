@@ -1138,6 +1138,10 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
 @media (max-width:640px){ #trAR{display:none} }
 .review{display:none}
 html.demo .review{display:grid}
+
+/* Moments follows the Try-on directly: a smaller gap between them */
+.look + .moments{padding-top:calc(var(--sp)*.25)}
+.look:has(+ .moments){padding-bottom:calc(var(--sp)*.6)}
 </style>
 
 <div class="bf-banner" id="bfBanner" hidden>The wait is over. Black Friday deals have officially dropped.<a href="#">Shop now</a></div>
@@ -1890,7 +1894,7 @@ html.demo .review{display:grid}
   const col=$('#collage');
   const ring=document.createElement('div'); ring.className='mring2'; col.prepend(ring);
   // 16 frames of Google's own imagery: 13 different photos, plus 3 repeats placed exactly opposite their originals (8 places apart), so a photo never shows twice at once.
-  const EXTRA=[['fog-light','style','Fog','','fog'],['crossed','everyday style','Everyday','',''],['desk','style','Style','',''],['wrist-warm','everyday','Everyday','',''],['outdoor-man','workouts everyday','Workouts','','']];
+  const EXTRA=[['fog-light','style','Fog','','fog'],['crossed','everyday style','Everyday','',''],['desk','style','Style','',''],['wrist-lifestyle','everyday style','Everyday','',''],['outdoor-man','workouts everyday','Workouts','','']];
   const RING=[MOMS[0],EXTRA[0],MOMS[1],MOMS[2],EXTRA[1],MOMS[3],EXTRA[4],MOMS[4],MOMS[0],MOMS[5],EXTRA[2],MOMS[6],EXTRA[1],EXTRA[3],MOMS[7],MOMS[4]];
   RING.forEach((m,i)=>{ const dup=RING.indexOf(m)!==i; const f=document.createElement('figure'); f.className='mc'; f.dataset.cat=m[1];
     f.style.setProperty('--a',(i*360/RING.length).toFixed(2)+'deg');
