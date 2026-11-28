@@ -1157,7 +1157,7 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
     <div class="sn-left">
       <span class="name">Google Fitbit Air</span>
       <nav class="tabs sn-a" aria-label="Product pages"><a class="tab on" href="#overview" aria-current="page">Overview</a><a class="tab" href="specs.html">Tech Specs</a><a class="tab" href="compare.html">Compare</a></nav>
-      <nav class="tabs sn-b" aria-label="On this page" id="anchors"><a class="tab" href="#night">How it works</a><a class="tab" href="#health">Health</a><a class="tab" href="#plans">Plans</a><a class="tab" href="#coach">Coach</a><a class="tab" href="#fit">Find your fit</a><a class="tab" href="#faq">FAQ</a></nav>
+      <nav class="tabs sn-b" aria-label="On this page" id="anchors"><a class="tab" href="#night">How it works</a><a class="tab" href="#health">Health</a><a class="tab" href="#coach">Coach</a><a class="tab" href="#plans">Plans</a><a class="tab" href="#fit">Find your fit</a><a class="tab" href="#faq">FAQ</a></nav>
     </div>
     <div class="buy">
       <span class="sn-pages sn-b"><a href="specs.html">Tech Specs</a><a href="compare.html">Compare</a><i class="dv" aria-hidden="true"></i></span>
@@ -1368,6 +1368,23 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
   </div>
 </section>
 
+<!-- 9 MOMENTS: a loose collage that drifts at different speeds -->
+<section class="moments" id="moments" aria-labelledby="momH">
+  <div class="wrap mom-head">
+    <span class="eyebrow">Moments with Fitbit Air</span>
+    <h2 id="momH" class="h-section">Worn by people,<br>not just pictured.</h2>
+  </div>
+  <div class="mom-filters" role="group" aria-label="Filter moments">
+    <button class="pill" aria-pressed="true" data-f="all">All</button><button class="pill" aria-pressed="false" data-f="sleep">Sleep</button><button class="pill" aria-pressed="false" data-f="workouts">Workouts</button><button class="pill" aria-pressed="false" data-f="everyday">Everyday</button><button class="pill" aria-pressed="false" data-f="style">Style</button>
+  </div>
+  <div class="collage" id="collage">
+    <div class="cm-center">
+      <p class="cm-say">Share how you wear it. Every moment is reviewed before it appears.</p>
+      <button class="btn btn-fill js-upload cm-add"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zm7-16-6 6h4v6h4v-6h4l-6-6z"/></svg>Add your moment</button>
+    </div>
+  </div>
+</section>
+
 <!-- 5 FREE HEALTH: the band's data settles into the app's layout -->
 <section class="gather" id="health" aria-labelledby="freeH">
   <div class="g-track" id="gTrack">
@@ -1400,6 +1417,32 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
     <div class="g-close">
       <span class="okpill">✓ No subscription needed</span>
       <p class="small g-opt">Coaching is optional with Google Health Premium: 3 months on us, then $9.99/mo. Cancel anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 GEMINI COACH: abilities arrive around the band -->
+<section class="coach" id="coach" aria-labelledby="coachH">
+  <div class="coach-pin" id="coachPin">
+    <div class="coach-bg"></div>
+    <div class="coach-head">
+      <span class="tag"><img src="assets/gemini-spark.webp" alt=""><span class="prem">Google Health Premium</span></span>
+      <h2 id="coachH" class="h-section">A coach built with Gemini.</h2>
+      <p class="lead" style="max-width:600px">Built with Gemini to deliver fitness, sleep, and health coaching that fits your goals – and your life.</p>
+    </div>
+    <div class="coach-band"><img src="assets/band-obsidian.webp" alt="Google Fitbit Air in Obsidian"></div>
+    <div class="coach-left" aria-live="polite">
+      <span class="count" id="abilN">01 / 04</span>
+      <ol class="ab-list">
+        <li class="ab on" tabindex="0" data-short="Guidance"><b>Guidance that adapts to your progress.</b><div class="ab-body"><p>It all starts with a conversation. You tell Google Health Coach about your goals and routines, and it follows your lead with longer-term fitness plans and day-by-day sleep suggestions.</p></div></li>
+        <li class="ab" tabindex="0" data-short="Plans"><b>Plans that adjust to the rest and recovery you need.</b><div class="ab-body"><p>Every day is different. Get coaching that helps keeps you on track no matter what life brings, whether you’re managing sleep in a new time zone or adjusting workouts around an injury.</p></div></li>
+        <li class="ab" tabindex="0" data-short="Insights"><b>Proactive insights for your health and wellness.</b><div class="ab-body"><p>You set the vision. Google Health Coach supports you with guidance powered by a holistic view of your health, whether it’s spotting key trends or celebrating your wins.</p></div></li>
+        <li class="ab" tabindex="0" data-short="Cycle"><b>Stay in tune with your cycle.</b><div class="ab-body"><p>Log your cycle, and Google Health Coach will connect it to your daily routine. Learn and understand how your hormones shift so you can plan your week with confidence.</p></div></li>
+      </ol>
+    </div>
+    <div class="coach-right" id="coachRight">
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <span class="note">3 months on us, then $9.99/mo. Cancel anytime.</span>
     </div>
   </div>
 </section>
@@ -1444,32 +1487,6 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
         <button class="link js-expand">Show all features</button>
         <p class="terms">Automatically renews for $9.99/mo after trial; cancel anytime. Offer ends 05/26/27. New and returning users only; 1 trial per customer. Premium requires age 18+.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6 GEMINI COACH: abilities arrive around the band -->
-<section class="coach" id="coach" aria-labelledby="coachH">
-  <div class="coach-pin" id="coachPin">
-    <div class="coach-bg"></div>
-    <div class="coach-head">
-      <span class="tag"><img src="assets/gemini-spark.webp" alt=""><span class="prem">Google Health Premium</span></span>
-      <h2 id="coachH" class="h-section">A coach built with Gemini.</h2>
-      <p class="lead" style="max-width:600px">Built with Gemini to deliver fitness, sleep, and health coaching that fits your goals – and your life.</p>
-    </div>
-    <div class="coach-band"><img src="assets/band-obsidian.webp" alt="Google Fitbit Air in Obsidian"></div>
-    <div class="coach-left" aria-live="polite">
-      <span class="count" id="abilN">01 / 04</span>
-      <ol class="ab-list">
-        <li class="ab on" tabindex="0" data-short="Guidance"><b>Guidance that adapts to your progress.</b><div class="ab-body"><p>It all starts with a conversation. You tell Google Health Coach about your goals and routines, and it follows your lead with longer-term fitness plans and day-by-day sleep suggestions.</p></div></li>
-        <li class="ab" tabindex="0" data-short="Plans"><b>Plans that adjust to the rest and recovery you need.</b><div class="ab-body"><p>Every day is different. Get coaching that helps keeps you on track no matter what life brings, whether you’re managing sleep in a new time zone or adjusting workouts around an injury.</p></div></li>
-        <li class="ab" tabindex="0" data-short="Insights"><b>Proactive insights for your health and wellness.</b><div class="ab-body"><p>You set the vision. Google Health Coach supports you with guidance powered by a holistic view of your health, whether it’s spotting key trends or celebrating your wins.</p></div></li>
-        <li class="ab" tabindex="0" data-short="Cycle"><b>Stay in tune with your cycle.</b><div class="ab-body"><p>Log your cycle, and Google Health Coach will connect it to your daily routine. Learn and understand how your hormones shift so you can plan your week with confidence.</p></div></li>
-      </ol>
-    </div>
-    <div class="coach-right" id="coachRight">
-      <div class="chat" id="chat" aria-live="polite"></div>
-      <span class="note">3 months on us, then $9.99/mo. Cancel anytime.</span>
     </div>
   </div>
 </section>
@@ -1526,23 +1543,6 @@ footer a{display:block;color:var(--ink-2);padding:3px 0}
         </div>
         <img class="pb-strap" src="assets/strip-curry.webp" alt="" aria-hidden="true">
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- 9 MOMENTS: a loose collage that drifts at different speeds -->
-<section class="moments" id="moments" aria-labelledby="momH">
-  <div class="wrap mom-head">
-    <span class="eyebrow">Moments with Fitbit Air</span>
-    <h2 id="momH" class="h-section">Worn by people,<br>not just pictured.</h2>
-  </div>
-  <div class="mom-filters" role="group" aria-label="Filter moments">
-    <button class="pill" aria-pressed="true" data-f="all">All</button><button class="pill" aria-pressed="false" data-f="sleep">Sleep</button><button class="pill" aria-pressed="false" data-f="workouts">Workouts</button><button class="pill" aria-pressed="false" data-f="everyday">Everyday</button><button class="pill" aria-pressed="false" data-f="style">Style</button>
-  </div>
-  <div class="collage" id="collage">
-    <div class="cm-center">
-      <p class="cm-say">Share how you wear it. Every moment is reviewed before it appears.</p>
-      <button class="btn btn-fill js-upload cm-add"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zm7-16-6 6h4v6h4v-6h4l-6-6z"/></svg>Add your moment</button>
     </div>
   </div>
 </section>
