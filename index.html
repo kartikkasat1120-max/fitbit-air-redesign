@@ -2092,11 +2092,11 @@ html.demo .review{display:grid}
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}
   float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p=p*1.9+vec2(3.1,1.7);a*=.45;}return v;}
-  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*.75;float T=t*.075;
+  void main(){vec2 uv=gl_FragCoord.xy/r;float T=t*.075;vec2 p=uv*vec2(r.x/r.y,1.)*.75-vec2(0.,T*1.6);
     vec2 q=vec2(fbm(p+vec2(0.,T)),fbm(p+vec2(5.2,1.3)-T));
     vec2 w=vec2(fbm(p+1.7*q+vec2(1.7,9.2)+T*1.2),fbm(p+1.7*q+vec2(8.3,2.8)-T*.9));
     float f=smoothstep(.25,.72,fbm(p+1.6*w));
-    f=clamp(f+(1.-uv.y)*.34+pow(abs(uv.x-.5)*2.,2.)*.34-.14,0.,1.);
+    float rise=pow(1.-uv.y,1.4);f=clamp(f*.8+rise*.62-.16,0.,1.);
     vec3 white=vec3(1.),teal=vec3(.80,.91,.94),sky=vec3(.64,.82,.90),blue=vec3(.36,.58,.92);
     vec3 c=mix(white,teal,smoothstep(.05,.42,f));c=mix(c,sky,smoothstep(.38,.62,f));c=mix(c,blue,smoothstep(.58,.92,f));
     gl_FragColor=vec4(c,1.);}`;
