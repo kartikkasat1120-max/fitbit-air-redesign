@@ -1708,14 +1708,17 @@ html.demo .review{display:grid}
 (function(){
   const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Always open at the top: the browser must not restore an old scroll position.
-  // A deep link to a section (#night, #plans …) is still honoured; #overview means the top.
+  // Always open at the top on load and refresh. Section links (#night, #plans …) used to stay in the
+  // address bar, so a refresh jumped back to that section; now the hash is cleared and in-page links
+  // scroll without writing one.
   if('scrollRestoration' in history) history.scrollRestoration='manual';
-  const toTop=()=>{ const h=location.hash; if(h&&h!=='#overview') return;
-    if(h) history.replaceState(null,'',location.pathname+location.search);
+  const toTop=()=>{ if(location.hash) history.replaceState(null,'',location.pathname+location.search);
     const de=document.documentElement, sb=de.style.scrollBehavior; de.style.scrollBehavior='auto'; window.scrollTo(0,0); de.style.scrollBehavior=sb; };
-  toTop(); addEventListener('load',()=>{ toTop(); setTimeout(toTop,120); });
+  toTop(); addEventListener('DOMContentLoaded',toTop); addEventListener('load',()=>{ toTop(); setTimeout(toTop,150); });
   addEventListener('pageshow',e=>{ if(e.persisted) toTop(); });
+  document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a||e.defaultPrevented) return; const id=a.getAttribute('href').slice(1);
+    const el=id?document.getElementById(id):null; if(!el&&id) return; e.preventDefault();
+    (el&&id!=='overview'?el:document.body).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); if(!el||id==='overview') window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); });
   // Google's colours (names + swatch hex from the live picker) -> Google's own cut-out renders
   const COLORS={
     classic:[
